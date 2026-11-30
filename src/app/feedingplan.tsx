@@ -1,6 +1,6 @@
 import FeedingPlanScreen from "../screens/FeedingPlanScreen";
 
-function FeedingPlanPage() {
+const FeedingPlanPage = ()=> {
   return <FeedingPlanScreen />;
 }
 

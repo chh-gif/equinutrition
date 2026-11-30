@@ -1,11 +1,12 @@
 import { StyleSheet } from "react-native";
 import { Colors } from "../theme/colors";
+import {Spacing} from "../theme/spacing";
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.background,
-    padding: 20,
+    padding: Spacing.ir,
   },
 
   title: {
@@ -23,14 +24,14 @@ const styles = StyleSheet.create({
 
   input: {
     backgroundColor: Colors.white,
-    padding: 12,
+    padding: Spacing.si,
     borderRadius: 12,
     marginBottom: 15,
   },
 
   button: {
     backgroundColor: Colors.primary,
-    padding: 15,
+    padding: Spacing.md,
     borderRadius: 12,
   },
 

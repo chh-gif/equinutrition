@@ -1,11 +1,12 @@
 import { StyleSheet } from "react-native";
 import { Colors } from "../theme/colors";
+import { Spacing } from "../theme/spacing";
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.background,
-    padding: 20,
+    padding: Spacing.ir,
   },
 
   title: {
@@ -17,7 +18,7 @@ const styles = StyleSheet.create({
 
   settingItem: {
     backgroundColor: Colors.white,
-    padding: 18,
+    padding: Spacing.ir,
     borderRadius: 12,
     marginBottom: 12,
   },

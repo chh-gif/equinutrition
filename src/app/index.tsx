@@ -1,6 +1,6 @@
 import LoginScreen from "../screens/LoginScreen";
 
-function Home() {
+const Home = () => {
   return <LoginScreen />;
 }
 

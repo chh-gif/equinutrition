@@ -1,6 +1,6 @@
 import HorseScreen from "../screens/HorseScreen";
 
-function HorsePage() {
+const HorsePage = ()=> {
   return <HorseScreen />;
 }
 

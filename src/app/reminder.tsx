@@ -1,6 +1,6 @@
 import HerinneringenScreen from "../screens/ReminderScreen";
 
-function HerinneringenPage() {
+const HerinneringenPage = ()=> {
   return <HerinneringenScreen />;
 }
 

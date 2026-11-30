@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 
-function RootLayout() {
+const RootLayout= ()=> {
   return <Stack />;
 }
 

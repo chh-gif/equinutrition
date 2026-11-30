@@ -1,6 +1,5 @@
 import DashboardScreen from "../screens/DashboardScreen";
-
-function Dashboard() {
+const  Dashboard=()=> {
   return <DashboardScreen />;
 }
 

@@ -1,6 +1,6 @@
 import FeedingSchemeScreen from "../screens/FeedingSchemeScreen";
 
-function FeedingSchemePage() {
+const FeedingSchemePage = () =>{
   return <FeedingSchemeScreen />;
 }
 

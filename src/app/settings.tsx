@@ -1,6 +1,6 @@
 import SettingsScreen from "../screens/SettingsScreen";
 
-function InstellingenPage() {
+const InstellingenPage = () => {
   return <SettingsScreen />;
 }
 
