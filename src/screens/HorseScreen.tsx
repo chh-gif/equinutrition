@@ -4,19 +4,22 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  Alert,
+  Alert, Image
 } from "react-native";
 
 import { Horse } from "../types/horse";
 import styles from "../styles/horseStyles";
 
 function HorseScreen() {
-  const [horse, setHorse] = useState<Horse>({
-    naam: "Thunder",
-    ras: "BWP",
-    leeftijd: 8,
-    gewicht: 620,
-  });
+const [horse, setHorse] = useState<Horse>({
+  id: 0,
+  name: "Thunder",
+  breed: "BWP",
+  age: 8,
+  weight: 620,
+  height: null,
+  image_url: null,
+});
 
   function saveHorse() {
     Alert.alert(
@@ -31,13 +34,25 @@ function HorseScreen() {
         Mijn Paard
       </Text>
 
+      {horse.image_url&& (
+        <Image source={{uri:horse.image_url}}
+        style={{
+          width: "100%",
+          height:220,
+          borderRadius: 16,
+          marginBottom: 20,
+        }}
+        resizeMode="cover"
+        />
+      )}
+
       <Text style={styles.label}>Naam</Text>
       <TextInput
-        value={horse.naam}
+        value={horse.name}
         onChangeText={(text) =>
           setHorse({
             ...horse,
-            naam: text,
+            name: text,
           })
         }
         style={styles.input}
@@ -45,11 +60,11 @@ function HorseScreen() {
 
       <Text style={styles.label}>Ras</Text>
       <TextInput
-        value={horse.ras}
+        value={horse.breed ?? ""}
         onChangeText={(text) =>
           setHorse({
             ...horse,
-            ras: text,
+            breed: text,
           })
         }
         style={styles.input}
@@ -57,12 +72,12 @@ function HorseScreen() {
 
       <Text style={styles.label}>Leeftijd</Text>
       <TextInput
-        value={horse.leeftijd.toString()}
+        value={horse.age?.toString() ?? ""}
         keyboardType="numeric"
         onChangeText={(text) =>
           setHorse({
             ...horse,
-            leeftijd: Number(text),
+            age: Number(text),
           })
         }
         style={styles.input}
@@ -70,12 +85,25 @@ function HorseScreen() {
 
       <Text style={styles.label}>Gewicht</Text>
       <TextInput
-        value={horse.gewicht.toString()}
+        value={horse.weight?.toString()??""}
         keyboardType="numeric"
         onChangeText={(text) =>
           setHorse({
             ...horse,
-            gewicht: Number(text),
+            weight: Number(text),
+          })
+        }
+        style={styles.input}
+      />
+
+      <Text style={styles.label}>Hoogte</Text>
+      <TextInput
+        value={horse.height?.toString()?? ""}
+        keyboardType="numeric"
+        onChangeText={(text) =>
+          setHorse({
+            ...horse,
+            height: Number(text),
           })
         }
         style={styles.input}

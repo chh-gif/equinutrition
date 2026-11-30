@@ -1,16 +1,35 @@
 
-import React from "react";
+import React,{useEffect,useState} from "react";
 import {
   View,
   Text,
   TouchableOpacity,
   Image,
+  FlatList,
 } from "react-native";
 
 import { router } from "expo-router";
 import styles from "../styles/dashboardStyles";
+import {supabase} from "../lib/supabase";
+import {Horse} from "../types/horse";
 
 function DashboardScreen() {
+  const[horses, setHorses]= useState<Horse[]>([]);
+
+  useEffect(()=>{
+    async function loadHorses(){
+  
+            const {data, error} = await supabase.from("horses").select("*").order("id");
+            if(error) {
+              console.error("Error while loading horses:", error.message);
+              return;
+            }
+
+setHorses(data ?? [])
+}
+loadHorses();
+},[]);
+
   return (
     <View style={styles.container}>
       <Text style={styles.greeting}>
@@ -21,32 +40,32 @@ function DashboardScreen() {
         Fijn dat je er bent!
       </Text>
 
-      {/* Paardenkaart – dynamische route */}
-      <TouchableOpacity
-        style={styles.horseCard}
-        onPress={() =>
+      <FlatList
+      data={horses}
+      keyExtractor={(item)=>item.id.toString()}
+      renderItem={({item})=> (
+        <TouchableOpacity
+        onPress={()=>
           router.push({
-            pathname: "/paard/[id]",
-            params: { id: "1" },
+            pathname: "/horse/[id]",
+            params: {id: item.id.toString()
+
+            }
           })
         }
       >
+        {item.image_url&& (
         <Image
-          source={require("../assets/images/bella.jpg")}
-          style={styles.horseImage}
-        />
-
-        <View>
-          <Text style={styles.horseName}>
-            Bella
-          </Text>
-
-          <Text style={styles.horseBreed}>
-            Belgisch Warmbloed
-          </Text>
-        </View>
+        source={{uri: item.image_url}}
+        style={{width:140,height: 120}}
+      />
+        )}
+      <Text>{item.name}</Text>
+      <Text>{item.breed}</Text>
       </TouchableOpacity>
-
+      )
+      }
+      />
       {/* Menu */}
       <View style={styles.grid}>
         <TouchableOpacity

@@ -1,38 +1,63 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
   Image,
   TouchableOpacity,
   ScrollView,
+  ActivityIndicator,
 } from "react-native";
 
 import { useLocalSearchParams, router } from "expo-router";
-import styles from "../../styles/dashboardStyles";
+import { supabase } from "../../lib/supabase";
 
-function PaardDetailScreen() {
+import styles from "../../styles/horseStyles";
+
+import{Horse} from "../../types/horse";
+
+function HorseDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
 
-  // Voorbeeldgegevens van het paard
-  const paarden = {
-    "1": {
-      naam: "Bella",
-      ras: "Belgisch Warmbloed",
-      gewicht: "500 kg",
-      hoogte: "165 cm",
-      leeftijd: "9 jaar",
-      afbeelding: require("../../assets/images/bella.jpg"),
-    },
-  };
+  const [horse, setHorse] = useState<Horse | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  const paard = paarden[id as keyof typeof paarden];
+  useEffect(() => {
+    async function loadHorse() {
+      const { data, error } = await supabase
+        .from("horses")
+        .select("*")
+        .eq("id", Number(id))
+        .single();
 
-  if (!paard) {
+      if (error) {
+        console.error("Error loading horse:", error.message);
+        setHorse(null);
+      } else {
+        setHorse(data as Horse);
+      }
+
+      setLoading(false);
+    }
+
+    if (id) {
+      loadHorse();
+    }
+  }, [id]);
+
+  if (loading) {
     return (
-      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-        <Text>Paard niet gevonden.</Text>
+      <View style={styles.container}>
+        <ActivityIndicator size="large" />
+        <Text>Paard wordt geladen...</Text>
+      </View>
+    );
+  }
 
+  if (!horse) {
+    return (
+      <View style={styles.container}>
+        <Text>Paard niet gevonden.</Text>
         <TouchableOpacity onPress={() => router.back()}>
           <Text>Terug naar dashboard</Text>
         </TouchableOpacity>
@@ -41,44 +66,40 @@ function PaardDetailScreen() {
   }
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: "#FFF8F2" }}
-      contentContainerStyle={{ padding: 20 }}
-    >
+    <ScrollView style={styles.container}>
       <TouchableOpacity onPress={() => router.back()}>
-        <Text style={{ fontSize: 16, marginBottom: 20 }}>
-          ← Terug
-        </Text>
+        <Text>← Terug</Text>
       </TouchableOpacity>
 
-      <Text style={{ fontSize: 26, fontWeight: "bold", color: "#9B5945" }}>
-        Mijn paard
+      <Text style={styles.title}>Mijn paard</Text>
+
+      {horse.image_url && (
+        <Image
+          source={{ uri: horse.image_url }}
+          style={{
+            width: "100%",
+            height: 220,
+            borderRadius: 16,
+            marginBottom: 20,
+          }}
+          resizeMode="cover"
+        />
+      )}
+
+      <Text style={styles.title}>{horse.name}</Text>
+
+      <Text style={styles.label}>Ras: {horse.breed ?? "-"}</Text>
+      <Text style={styles.label}>
+        Gewicht: {horse.weight != null ? `${horse.weight} kg` : "-"}
       </Text>
-
-      <Image
-        source={paard.afbeelding}
-        style={{
-          width: "100%",
-          height: 220,
-          borderRadius: 16,
-          marginTop: 20,
-        }}
-        resizeMode="cover"
-      />
-
-      <Text style={{ fontSize: 24, fontWeight: "bold", marginTop: 20 }}>
-        {paard.naam}
+      <Text style={styles.label}>
+        Hoogte: {horse.height != null ? `${horse.height} cm` : "-"}
       </Text>
-
-      <View style={{ marginTop: 15, gap: 14 }}>
-        <Text>Ras: {paard.ras}</Text>
-        <Text>Gewicht: {paard.gewicht}</Text>
-        <Text>Hoogte: {paard.hoogte}</Text>
-        <Text>Leeftijd: {paard.leeftijd}</Text>
-        <Text>Paard ID: {id}</Text>
-      </View>
+      <Text style={styles.label}>
+        Leeftijd: {horse.age != null ? `${horse.age} jaar` : "-"}
+      </Text>
     </ScrollView>
   );
 }
 
-export default PaardDetailScreen;
+export default HorseDetailScreen;
