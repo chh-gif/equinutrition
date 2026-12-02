@@ -42,9 +42,10 @@ loadHorses();
 
       <FlatList
       data={horses}
+      numColumns={2}
       keyExtractor={(item)=>item.id.toString()}
       renderItem={({item})=> (
-        <TouchableOpacity
+        <TouchableOpacity style={styles.horseCard}
         onPress={()=>
           router.push({
             pathname: "/horse/[id]",

@@ -1,3 +1,4 @@
+
 import { StyleSheet } from "react-native";
 import { Colors } from "../theme/colors";
 
@@ -5,109 +6,112 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.background,
-    padding: 20,
+    paddingHorizontal: 20,
+    paddingTop: 24,
   },
 
   greeting: {
     fontSize: 30,
     fontWeight: "bold",
-    color: "#204A5A",
+    color: "#A65F48",
   },
 
   subtitle: {
     fontSize: 16,
     color: Colors.muted,
-    marginTop: 4,
-    marginBottom: 20,
+    marginTop: 5,
+    marginBottom: 22,
   },
 
- horseCard: {
-  backgroundColor: Colors.white,
-  borderRadius: 16,
-  padding: 16,
-  marginBottom: 20,
-},
+  sectionTitle: {
+    fontSize: 21,
+    fontWeight: "bold",
+    color: "#A65F48",
+    marginBottom: 14,
+  },
 
-profileRow: {
-  flexDirection: "row",
-  alignItems: "center",
-},
+  horseCard: {
+    flex: 1,
+    backgroundColor: Colors.white,
+    borderRadius: 18,
+    padding: 10,
+    margin: 6,
+    marginBottom: 14,
+    elevation: 3,
+  },
 
-horseImage: {
-  width: 70,
-  height: 70,
-  borderRadius: 35,
-  marginRight: 15,
-},
+  horseImage: {
+    width: "100%",
+    height: 125,
+    borderRadius: 13,
+  },
 
-horseName: {
-  fontSize: 22,
+ horseName: {
+  fontSize: 20,
   fontWeight: "bold",
-  color: "#204A5A",
+  color: "#A65F48",
+  marginTop: 12,
+  marginLeft: 4,
 },
 
 horseBreed: {
-  color: Colors.muted,
+  fontSize: 13,
+  fontWeight: "500",
+  color: "#8C8179",
   marginTop: 4,
+  marginLeft: 4,
 },
-
 
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "space-between",
+    marginTop: 5,
   },
 
   menuCard: {
     width: "48%",
-    backgroundColor: Colors.white,
-    borderRadius: 16,
-    paddingVertical: 24,
+    backgroundColor: "#F6E5DA",
+    borderRadius: 18,
+    paddingVertical: 20,
     alignItems: "center",
-    marginBottom: 15,
+    marginBottom: 14,
   },
 
   menuIcon: {
-    fontSize: 30,
+    fontSize: 28,
     marginBottom: 8,
   },
 
   menuTitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: "600",
-    color: "#204A5A",
+    color: "#A65F48",
   },
 
   todayCard: {
     backgroundColor: Colors.white,
-    borderRadius: 16,
+    borderRadius: 18,
     padding: 18,
-    marginTop: 10,
+    marginTop: 5,
+    marginBottom: 20,
+    elevation: 2,
   },
 
-  bottomHero: {
-  position: "absolute",
-  bottom: 0,
-  left: 0,
-  right: 0,
-
-  width: "100%",
-  height: 140,
-
-  resizeMode: "cover",
-
-  opacity: 0.6,
-},
-
   todayTitle: {
-    fontSize: 18,
+    fontSize: 19,
     fontWeight: "bold",
-    color: "#204A5A",
+    color: "#A65F48",
   },
 
   todayText: {
+    fontSize: 14,
     color: Colors.muted,
-    marginTop: 4,
+    marginTop: 6,
+  },
+
+  bottomHero: {
+    display: "none",
   },
 });
 
