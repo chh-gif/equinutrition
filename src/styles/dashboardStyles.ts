@@ -23,9 +23,6 @@ const styles = StyleSheet.create({
     marginBottom: 22,
   },
 
- 
-
-
 sectionTitle: {
   fontSize: 20,
   fontWeight: "bold",
@@ -39,14 +36,14 @@ horseList: {
 },
 
 horseCard: {
-  width: 255,
-  minHeight: 112,
+  width: 235,
+  minHeight: 90,
   flexDirection: "row",
   alignItems: "center",
   backgroundColor: "#F8E9DF",
-  borderRadius: 20,
-  padding: 12,
-  marginRight: 12,
+  borderRadius: 18,
+  padding: 8,
+  marginRight: 10,
   borderWidth: 1,
   borderColor: "#EBD3C5",
 },

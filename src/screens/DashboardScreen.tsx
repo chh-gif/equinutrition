@@ -45,8 +45,11 @@ loadHorses();
       <FlatList
       data={horses}
       horizontal
+      /*KLeiner Scrollbalken ausgelendet*/
       showsHorizontalScrollIndicator={false}
+      /*Zuweisung des keys, hier id, die in einen string umgewandelt wird*/
       keyExtractor={(item)=>item.id.toString()}
+/* gestaltet den Containerbereich in dem  Listenelemente liegen*/
       contentContainerStyle={styles.horseList}
       renderItem={({item})=> (
         <TouchableOpacity style={styles.horseCard}
@@ -62,13 +65,14 @@ loadHorses();
         {item.image_url&& (
         <Image
         source={{uri: item.image_url}}
-        style={{styles.horseImage}}
+        style={styles.horseImage}
+        /*das ganze Bild füllt den Bildbereich*/ 
         resizeMode="cover"
       />
         )}
         <View style={styles.horseInfo}>
       <Text style={styles.horseName}>{item.name}</Text>
-      <Text style={styles.horseLink}>{item.breed}</Text>
+      <Text style={styles.horseBreed}>{item.breed}</Text>
       <Text style={styles.horseLink}>Bekijk paard →</Text>
       </View>
       </TouchableOpacity>
