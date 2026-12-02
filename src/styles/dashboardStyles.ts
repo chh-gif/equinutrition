@@ -31,13 +31,13 @@ sectionTitle: {
 },
 
 horseList: {
-  paddingBottom: 20,
+  paddingBottom: 100,
   paddingRight: 10,
 },
 
 horseCard: {
   width: 235,
-  minHeight: 90,
+  height: 100,
   flexDirection: "row",
   alignItems: "center",
   backgroundColor: "#F8E9DF",

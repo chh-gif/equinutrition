@@ -45,6 +45,8 @@ loadHorses();
       <FlatList
       data={horses}
       horizontal
+      /*Größe der Flatlist begrenzen*/
+      style={{flexGrow:0,height: 115}}
       /*KLeiner Scrollbalken ausgelendet*/
       showsHorizontalScrollIndicator={false}
       /*Zuweisung des keys, hier id, die in einen string umgewandelt wird*/
