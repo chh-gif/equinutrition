@@ -23,44 +23,66 @@ const styles = StyleSheet.create({
     marginBottom: 22,
   },
 
-  sectionTitle: {
-    fontSize: 21,
-    fontWeight: "bold",
-    color: "#A65F48",
-    marginBottom: 14,
-  },
+ 
 
-  horseCard: {
-    flex: 1,
-    backgroundColor: Colors.white,
-    borderRadius: 18,
-    padding: 10,
-    margin: 6,
-    marginBottom: 14,
-    elevation: 3,
-  },
 
-  horseImage: {
-    width: "100%",
-    height: 125,
-    borderRadius: 13,
-  },
-
- horseName: {
+sectionTitle: {
   fontSize: 20,
   fontWeight: "bold",
   color: "#A65F48",
-  marginTop: 12,
-  marginLeft: 4,
+  marginBottom: 12,
+},
+
+horseList: {
+  paddingBottom: 20,
+  paddingRight: 10,
+},
+
+horseCard: {
+  width: 255,
+  minHeight: 112,
+  flexDirection: "row",
+  alignItems: "center",
+  backgroundColor: "#F8E9DF",
+  borderRadius: 20,
+  padding: 12,
+  marginRight: 12,
+  borderWidth: 1,
+  borderColor: "#EBD3C5",
+},
+
+horseImage: {
+  width: 82,
+  height: 82,
+  borderRadius: 41,
+  borderWidth: 2,
+  borderColor: "#E9C8B6",
+},
+
+horseInfo: {
+  flex: 1,
+  marginLeft: 12,
+},
+
+horseName: {
+  fontSize: 19,
+  fontWeight: "bold",
+  color: "#A65F48",
 },
 
 horseBreed: {
-  fontSize: 13,
-  fontWeight: "500",
-  color: "#8C8179",
+  fontSize: 14,
+  color: "#78675F",
   marginTop: 4,
-  marginLeft: 4,
 },
+
+horseLink: {
+  fontSize: 12,
+  color: "#A65F48",
+  marginTop: 8,
+  fontWeight: "600",
+},
+
 
   grid: {
     flexDirection: "row",

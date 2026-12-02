@@ -40,10 +40,14 @@ loadHorses();
         Fijn dat je er bent!
       </Text>
 
+<Text style={styles.sectionTitle}>Mijn paarden</Text>
+
       <FlatList
       data={horses}
-      numColumns={2}
+      horizontal
+      showsHorizontalScrollIndicator={false}
       keyExtractor={(item)=>item.id.toString()}
+      contentContainerStyle={styles.horseList}
       renderItem={({item})=> (
         <TouchableOpacity style={styles.horseCard}
         onPress={()=>
@@ -58,11 +62,15 @@ loadHorses();
         {item.image_url&& (
         <Image
         source={{uri: item.image_url}}
-        style={{width:140,height: 120}}
+        style={{styles.horseImage}}
+        resizeMode="cover"
       />
         )}
-      <Text>{item.name}</Text>
-      <Text>{item.breed}</Text>
+        <View style={styles.horseInfo}>
+      <Text style={styles.horseName}>{item.name}</Text>
+      <Text style={styles.horseLink}>{item.breed}</Text>
+      <Text style={styles.horseLink}>Bekijk paard →</Text>
+      </View>
       </TouchableOpacity>
       )
       }
