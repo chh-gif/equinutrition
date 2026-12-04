@@ -6,5 +6,6 @@ name:string;
 times:string[]|null;
 amount: number|null;
 amountUnit: string|null;
-commentar: string|null;
+comment: string|null;
+alwaysAvailable: boolean;
 };

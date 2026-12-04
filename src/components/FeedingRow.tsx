@@ -9,15 +9,22 @@ interface FeedingRowProps {
 }
 
 const FeedingRow = ({item}: FeedingRowProps) => {
+
+    const timesText = item.times !==null ? item.times.join(" | "): "";
+    const amountText = item.amount !== null ? `${item.amount} ${item.amountUnit}`: "";
 return(
 <View>
     <Text style={styles.item}>
     {item.icon} {item.name}
    </Text>
     <Text style={styles.detail}>
-     {item.times && item.times.join(" | ")} {item.amount && item.amount} {item.amountUnit}
+      {item.alwaysAvailable ? "Altijd beschikbaar" : `${timesText} ${amountText}`}
     </Text>
-    
+    {/*nur abbilden wenn nicht null*/}
+    {item.comment && 
+    <Text style= {styles.detail}>
+        {item.comment}
+    </Text>}
 </View>
 );
 
