@@ -32,12 +32,14 @@ loadHorses();
 
   return (
     <View style={styles.container}>
+
+      <Image 
+      source={require("../assets/images/login_hero.png")}
+      style={styles.dashboardHero}
+      resizeMode="cover"
+      />
       <Text style={styles.greeting}>
         Hallo, Max 👋
-      </Text>
-
-      <Text style={styles.subtitle}>
-        Fijn dat je er bent!
       </Text>
 
 <Text style={styles.sectionTitle}>Mijn paarden</Text>

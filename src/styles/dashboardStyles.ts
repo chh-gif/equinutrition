@@ -1,4 +1,3 @@
-
 import { StyleSheet } from "react-native";
 import { Colors } from "../theme/colors";
 
@@ -13,73 +12,65 @@ const styles = StyleSheet.create({
   greeting: {
     fontSize: 30,
     fontWeight: "bold",
-    color: "#A65F48",
+    color: Colors.primary,
   },
 
-  subtitle: {
-    fontSize: 16,
-    color: Colors.muted,
-    marginTop: 5,
-    marginBottom: 22,
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: "bold",
+    color: Colors.primary,
+    marginBottom: 12,
   },
 
-sectionTitle: {
-  fontSize: 20,
-  fontWeight: "bold",
-  color: "#A65F48",
-  marginBottom: 12,
-},
+  horseList: {
+    paddingBottom: 20,
+    paddingRight: 10,
+  },
 
-horseList: {
-  paddingBottom: 100,
-  paddingRight: 10,
-},
+  horseCard: {
+    width: 235,
+    height: 100,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: Colors.secondary,
+    borderRadius: 18,
+    padding: 8,
+    marginRight: 10,
+    borderWidth: 1,
+    borderColor: Colors.primary,
+  },
 
-horseCard: {
-  width: 235,
-  height: 100,
-  flexDirection: "row",
-  alignItems: "center",
-  backgroundColor: "#F8E9DF",
-  borderRadius: 18,
-  padding: 8,
-  marginRight: 10,
-  borderWidth: 1,
-  borderColor: "#EBD3C5",
-},
+  horseImage: {
+    width: 82,
+    height: 82,
+    borderRadius: 41,
+    borderWidth: 2,
+    borderColor: Colors.primary,
+  },
 
-horseImage: {
-  width: 82,
-  height: 82,
-  borderRadius: 41,
-  borderWidth: 2,
-  borderColor: "#E9C8B6",
-},
+  horseInfo: {
+    flex: 1,
+    marginLeft: 12,
+  },
 
-horseInfo: {
-  flex: 1,
-  marginLeft: 12,
-},
+  horseName: {
+    fontSize: 19,
+    fontWeight: "bold",
+    color: Colors.primary,
+  },
 
-horseName: {
-  fontSize: 19,
-  fontWeight: "bold",
-  color: "#A65F48",
-},
+  horseBreed: {
+    fontSize: 14,
+    color: Colors.primary,
+    marginTop: 4,
+  },
 
-horseBreed: {
-  fontSize: 14,
-  color: "#78675F",
-  marginTop: 4,
-},
-
-horseLink: {
-  fontSize: 12,
-  color: "#A65F48",
-  marginTop: 8,
-  fontWeight: "600",
-},
-
+  horseLink: {
+    fontSize: 12,
+    color: Colors.primary,
+    marginTop: 8,
+    fontWeight: "600",
+  },
 
   grid: {
     flexDirection: "row",
@@ -90,7 +81,7 @@ horseLink: {
 
   menuCard: {
     width: "48%",
-    backgroundColor: "#F6E5DA",
+    backgroundColor: Colors.white,
     borderRadius: 18,
     paddingVertical: 20,
     alignItems: "center",
@@ -105,7 +96,7 @@ horseLink: {
   menuTitle: {
     fontSize: 15,
     fontWeight: "600",
-    color: "#A65F48",
+    color: Colors.primary,
   },
 
   todayCard: {
@@ -120,7 +111,7 @@ horseLink: {
   todayTitle: {
     fontSize: 19,
     fontWeight: "bold",
-    color: "#A65F48",
+    color: Colors.primary,
   },
 
   todayText: {
@@ -128,6 +119,14 @@ horseLink: {
     color: Colors.muted,
     marginTop: 6,
   },
+
+  dashboardHero: {
+  height: 140,
+  alignSelf: "stretch",
+  marginHorizontal: -20,
+  marginTop: -24,
+  marginBottom: 18,
+},
 
   bottomHero: {
     display: "none",
