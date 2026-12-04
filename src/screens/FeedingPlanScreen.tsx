@@ -1,16 +1,21 @@
 import React, { useState } from "react";
 import {
-  View,
+  View, FlatList,
   Text,
   TouchableOpacity,
 } from "react-native";
 
+
 import styles from "../styles/feedingPlanStyles";
+import FeedingRow from "../components/FeedingRow";
+
+import {feedingItems} from "../data/feedingItems";
 
 function FeedingPlanScreen() {
   const [activeTab, setActiveTab] = useState("vandaag");
 
   return (
+
     <View style={styles.container}>
       <Text style={styles.title}>
         Voederplan
@@ -61,54 +66,16 @@ function FeedingPlanScreen() {
       </View>
 
       {activeTab === "vandaag" ? (
-        <View>
-          <Text style={styles.item}>
-            🌾 Hooi
-          </Text>
-
-          <Text style={styles.detail}>
-            08:00 | 12:00 | 18:00
-          </Text>
-
-          <Text style={styles.item}>
-            🐴 Krachtvoer
-          </Text>
-
-          <Text style={styles.detail}>
-            08:00 | 18:00
-          </Text>
-
-          <Text style={styles.item}>
-            💊 Mineralen
-          </Text>
-
-          <Text style={styles.detail}>
-            1x per dag
-          </Text>
-        </View>
-      ) : (
-        <View>
-          <Text style={styles.scheduleItem}>
-            🌾 Hooi - 3x per dag
-          </Text>
-
-          <Text style={styles.scheduleItem}>
-            🐴 Krachtvoer - 2x per dag
-          </Text>
-
-          <Text style={styles.scheduleItem}>
-            💊 Mineralen - 1x per dag
-          </Text>
-
-          <Text style={styles.scheduleItem}>
-            💧 Water - Altijd beschikbaar
-          </Text>
-
-          <Text style={styles.scheduleItem}>
-            🧂 Zoutliksteen - 1x per dag
-          </Text>
-        </View>
-      )}
+      
+          <FlatList
+  data={feedingItems}
+  keyExtractor= {(item) => item.id.toString()}
+renderItem= {({item}) =>           
+         <FeedingRow item = {item}/>
+}
+/>
+      
+      ): (<Text style={styles.item}>Voerschema</Text>)}
     </View>
   );
 }
