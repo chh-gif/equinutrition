@@ -9,31 +9,27 @@ const styles = StyleSheet.create({
     padding: Spacing.ir,
   },
 
-  scheduleItem: {
-  fontSize: 16,
-  color: Colors.text,
-  marginTop: 15,
-},
-
   title: {
     fontSize: 28,
     fontWeight: "bold",
     color: Colors.text,
-    marginBottom: 20,
+    marginBottom: Spacing.md,
   },
 
+  // Tabs: abgerundete Leiste, der aktive Tab ist gefüllt
   tabContainer: {
     flexDirection: "row",
-    marginBottom: 25,
+    backgroundColor: Colors.secondary,
+    borderRadius: 14,
+    padding: Spacing.xs,
+    marginBottom: Spacing.ir,
   },
 
   tabButton: {
     flex: 1,
-    backgroundColor: Colors.white,
-    padding: Spacing.si,
+    paddingVertical: Spacing.si,
     borderRadius: 10,
     alignItems: "center",
-    marginHorizontal: 4,
   },
 
   activeTabButton: {
@@ -41,23 +37,66 @@ const styles = StyleSheet.create({
   },
 
   tabText: {
-    color: Colors.text,
-    fontWeight: "500",
+    color: Colors.primary,
+    fontWeight: "600",
   },
 
   activeTabText: {
     color: Colors.white,
   },
 
-  item: {
-    fontSize: 16,
-    color: Colors.text,
-    marginTop: 12,
+  // Liste
+  list: {
+    paddingBottom: Spacing.xl,
   },
 
-  detail: {
+  // Eine Zeile als Karte
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: Colors.white,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: Spacing.md,
+    marginBottom: Spacing.sm,
+  },
+
+  iconCircle: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: Colors.secondary,
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: Spacing.md,
+  },
+
+  icon: {
+    fontSize: 22,
+  },
+
+  rowContent: {
+    flex: 1,
+  },
+
+  rowTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: Colors.text,
+  },
+
+  rowDetail: {
+    fontSize: 14,
     color: Colors.muted,
-    marginBottom: 8,
+    marginTop: 2,
+  },
+
+  rowComment: {
+    fontSize: 13,
+    fontStyle: "italic",
+    color: Colors.muted,
+    marginTop: Spacing.xs,
   },
 });
 

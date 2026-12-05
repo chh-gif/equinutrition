@@ -8,4 +8,5 @@ amount: number|null;
 amountUnit: string|null;
 comment: string|null;
 alwaysAvailable: boolean;
+days: number[];
 };

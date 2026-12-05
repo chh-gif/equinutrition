@@ -14,6 +14,12 @@ import {feedingItems} from "../data/feedingItems";
 function FeedingPlanScreen() {
   const [activeTab, setActiveTab] = useState("vandaag");
 
+const today = new Date().getDay();
+const todayItems = feedingItems.filter(item => (item.days).includes(today));
+
+
+     const visibleItems=  activeTab === "vandaag" ?  todayItems :feedingItems;
+
   return (
 
     <View style={styles.container}>
@@ -65,17 +71,18 @@ function FeedingPlanScreen() {
         </TouchableOpacity>
       </View>
 
-      {activeTab === "vandaag" ? (
-      
-          <FlatList
-  data={feedingItems}
+
+ <FlatList
+         
+  data={visibleItems}
+  contentContainerStyle={styles.list}
   keyExtractor= {(item) => item.id.toString()}
 renderItem= {({item}) =>           
          <FeedingRow item = {item}/>
 }
 />
       
-      ): (<Text style={styles.item}>Voerschema</Text>)}
+      
     </View>
   );
 }
