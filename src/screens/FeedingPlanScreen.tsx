@@ -1,48 +1,38 @@
-import React, { useState } from "react";
-import {
-  View, FlatList,
-  Text,
-  TouchableOpacity,
-} from "react-native";
+import { useState } from "react";
+import { FlatList, Text, TouchableOpacity, View } from "react-native";
 
-
-import styles from "../styles/feedingPlanStyles";
 import FeedingRow from "../components/FeedingRow";
+import styles from "../styles/feedingPlanStyles";
 
-import {feedingItems} from "../data/feedingItems";
+import { useFeeding } from "../context/FeedingContext";
 
 function FeedingPlanScreen() {
   const [activeTab, setActiveTab] = useState("vandaag");
 
-const today = new Date().getDay();
-const todayItems = feedingItems.filter(item => (item.days).includes(today));
+  const today = new Date().getDay();
 
+  /* Hierist der Context*/
+  const { items } = useFeeding();
+  const todayItems = items.filter((item) => item.days.includes(today));
 
-     const visibleItems=  activeTab === "vandaag" ?  todayItems :feedingItems;
+  const visibleItems = activeTab === "vandaag" ? todayItems : items;
 
   return (
-
     <View style={styles.container}>
-      <Text style={styles.title}>
-        Voederplan
-      </Text>
+      <Text style={styles.title}>Voederplan</Text>
 
       <View style={styles.tabContainer}>
         <TouchableOpacity
           onPress={() => setActiveTab("vandaag")}
           style={[
             styles.tabButton,
-            activeTab === "vandaag"
-              ? styles.activeTabButton
-              : null,
+            activeTab === "vandaag" ? styles.activeTabButton : null,
           ]}
         >
           <Text
             style={[
               styles.tabText,
-              activeTab === "vandaag"
-                ? styles.activeTabText
-                : null,
+              activeTab === "vandaag" ? styles.activeTabText : null,
             ]}
           >
             Vandaag
@@ -53,17 +43,13 @@ const todayItems = feedingItems.filter(item => (item.days).includes(today));
           onPress={() => setActiveTab("schema")}
           style={[
             styles.tabButton,
-            activeTab === "schema"
-              ? styles.activeTabButton
-              : null,
+            activeTab === "schema" ? styles.activeTabButton : null,
           ]}
         >
           <Text
             style={[
               styles.tabText,
-              activeTab === "schema"
-                ? styles.activeTabText
-                : null,
+              activeTab === "schema" ? styles.activeTabText : null,
             ]}
           >
             Voerschema
@@ -71,18 +57,12 @@ const todayItems = feedingItems.filter(item => (item.days).includes(today));
         </TouchableOpacity>
       </View>
 
-
- <FlatList
-         
-  data={visibleItems}
-  contentContainerStyle={styles.list}
-  keyExtractor= {(item) => item.id.toString()}
-renderItem= {({item}) =>           
-         <FeedingRow item = {item}/>
-}
-/>
-      
-      
+      <FlatList
+        data={visibleItems}
+        contentContainerStyle={styles.list}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => <FeedingRow item={item} />}
+      />
     </View>
   );
 }

@@ -20,9 +20,19 @@ const FeedingContext = createContext<FeedingContextType|undefined>(undefined);
 export function FeedingProvider ({children}:{children:React.ReactNode}){
     const [items, setItems]=useState(feedingItems);
 
-    const addItem = (item:FeedingItem)=>{};
-    const updateItem = (item:FeedingItem)=>{};
-    const deleteItem = (id:number)=>{};
+    const addItem = (item:FeedingItem)=>{
+        
+setItems([...items,item]);
+
+    };
+    const updateItem = (item:FeedingItem)=>{
+setItems(items.map(itemCurrent => itemCurrent.id === item.id ? item :itemCurrent));
+
+    };
+    const deleteItem = (id:number)=>{
+
+        setItems(items.filter(item => item.id !==id));
+    };
 
     return(
         <FeedingContext.Provider value={{items, addItem, updateItem, deleteItem}} >

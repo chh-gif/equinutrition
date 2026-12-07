@@ -1,12 +1,12 @@
 import { Stack } from "expo-router";
-import { FeedingProvider } from "../context/feedingContext";
+import { FeedingProvider } from "../context/FeedingContext";
 
-const RootLayout= ()=> {
+const RootLayout = () => {
   return (
     <FeedingProvider>
-  <Stack />
-  </FeedingProvider>
-  )
-}
+      <Stack />
+    </FeedingProvider>
+  );
+};
 
 export default RootLayout;
