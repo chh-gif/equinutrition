@@ -8,6 +8,8 @@ import styles from "../styles/feedingPlanStyles";
 
 import { useFeeding } from "../context/FeedingContext";
 import { FormField } from "../types/formField";
+import { FeedingItem } from "../types/feedingItem";
+import {everyDay} from "../data/feedingItems";
 
 const feedingFields:FormField[] = [
 {key: "name", label: "Naam"},
@@ -30,6 +32,25 @@ function FeedingPlanScreen() {
   const todayItems = items.filter((item) => item.days.includes(today));
 
   const visibleItems = activeTab === "vandaag" ? todayItems : items;
+
+const handleSave = (values: Record<string,string>)=>{
+  if(!values.name) return;
+ const newEntry : FeedingItem = {
+   id : Date.now(),
+   icon: values.icon || "🌱",
+   name:values.name,
+ times : values.times ? values.times.split(",").map(item=>item.trim()): null,
+amount: values.amount?  Number(values.amount): null,
+amountUnit: values.amountUnit ? values.amountUnit : null,
+comment: values.comment ? values.comment : null,
+alwaysAvailable: false,
+days: everyDay,
+ };
+    
+      addItem(newEntry);
+      setShowForm(false);
+    
+}
 
   return (
    <SafeAreaView style={styles.container} edges={["bottom"]}>
@@ -75,7 +96,7 @@ function FeedingPlanScreen() {
 ( <FormView
    title="Voeding toevoegen" 
    fields={feedingFields}
-  onSave={()=>{setShowForm(false)}}
+  onSave={handleSave}
  onCancel={()=>setShowForm(false)}/>
 ) :
      (<>

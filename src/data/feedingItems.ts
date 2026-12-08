@@ -1,6 +1,6 @@
 import {FeedingItem} from "../types/feedingItem";
 
-const everyDay = [0,1,2,3,4,5,6];
+export const everyDay = [0,1,2,3,4,5,6];
 
 export const feedingItems: FeedingItem[] =[
 {id:1, icon: "🌾",name: "Hooi", times: ["08:00", "12:00", "18:00"], amount: 5, amountUnit: "kg",comment: "niet te droog", alwaysAvailable: false,days: [0, 1, 2, 3, 4, 5, 6] },
