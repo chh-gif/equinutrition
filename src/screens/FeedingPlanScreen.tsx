@@ -6,9 +6,16 @@ import FormView from "../components/FormView";
 import styles from "../styles/feedingPlanStyles";
 
 import { useFeeding } from "../context/FeedingContext";
+import { FormField } from "../types/formField";
 
-
-
+const FeedingFields:FormField[] = [
+{key: "name", label: "Naam"},
+{key: "icon", label: "Icoon (emoji)"},
+{key: "times", label: "Tijden (8:00,12:00)"},
+{key: "amount", label: "Hoeveelheid"},
+{key: "amountUnit", label: "Eenheid (kg,g,l)"},
+{key: "comment", label: "Opmerking"}
+]
 function FeedingPlanScreen() {
 
   const [activeTab, setActiveTab] = useState<"vandaag"|"schema">("vandaag");
@@ -65,7 +72,8 @@ function FeedingPlanScreen() {
 {showForm ?
 ( <FormView
    title="Voeding toevoegen" 
-  onSave={(name)=>{setShowForm(false); addItem({name:name, id:Date.now(), icon:"🌱", times:null, amount: null, amountUnit:null, comment:null, alwaysAvailable:false,days:[0,1,2,3,4,5,6]})}}
+   fields={FeedingFields}
+  onSave={()=>{setShowForm(false)}}
  onCancel={()=>setShowForm(false)}/>
 ) :
      (<>

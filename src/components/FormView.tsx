@@ -1,6 +1,6 @@
 import { View, Text, TouchableOpacity, TextInput} from "react-native";
 import {useState} from "react";
-import { FormField } from "../types/formField";
+import { FormField } from "../types/FormField";
 
 
 interface FormViewProps {
