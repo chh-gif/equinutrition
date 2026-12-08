@@ -17,7 +17,7 @@ function FeedingPlanScreen() {
   const today = new Date().getDay();
 
   /* Hierist der Context*/
-  const { items, deleteItem} = useFeeding();
+  const { items, deleteItem, addItem} = useFeeding();
   const todayItems = items.filter((item) => item.days.includes(today));
 
   const visibleItems = activeTab === "vandaag" ? todayItems : items;
@@ -65,7 +65,7 @@ function FeedingPlanScreen() {
 {showForm ?
 ( <FormView
    title="Voeding toevoegen" 
-  onSave={()=>setShowForm(false)}
+  onSave={(name)=>{setShowForm(false); addItem({name:name, id:Date.now(), icon:"🌱", times:null, amount: null, amountUnit:null, comment:null, alwaysAvailable:false,days:[0,1,2,3,4,5,6]})}}
  onCancel={()=>setShowForm(false)}/>
 ) :
      (<>

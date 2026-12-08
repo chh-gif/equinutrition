@@ -4,7 +4,7 @@ import {useState} from "react";
 
 interface FormViewProps {
     title: string;
-    onSave: ()=> void;
+    onSave: (name:string)=> void;
     onCancel:()=>void;
 }
 const FormView = ({title,onSave,onCancel}: FormViewProps) =>{
@@ -18,7 +18,7 @@ const [name, setName]= useState<string>("");
             <TouchableOpacity onPress={onCancel}>
 <Text>Annuleren</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={onSave}>
+            <TouchableOpacity onPress={()=>onSave(name)}>
                <Text> Opslaan</Text>
             </TouchableOpacity>
         </View>
