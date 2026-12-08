@@ -2,12 +2,17 @@ import { useState } from "react";
 import { FlatList, Text, TouchableOpacity, View } from "react-native";
 
 import FeedingRow from "../components/FeedingRow";
+import FormView from "../components/FormView";
 import styles from "../styles/feedingPlanStyles";
 
 import { useFeeding } from "../context/FeedingContext";
 
+
+
 function FeedingPlanScreen() {
+
   const [activeTab, setActiveTab] = useState<"vandaag"|"schema">("vandaag");
+  const [showForm, setShowForm]= useState(false);
 
   const today = new Date().getDay();
 
@@ -57,12 +62,27 @@ function FeedingPlanScreen() {
         </TouchableOpacity>
       </View>
 
-      <FlatList
+{showForm ?
+( <FormView
+   title="Voeding toevoegen" 
+  onSave={()=>setShowForm(false)}
+ onCancel={()=>setShowForm(false)}/>
+) :
+     (<>
+     <FlatList
         data={visibleItems}
         contentContainerStyle={styles.list}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) =>  <FeedingRow item={item} onDelete= {activeTab === "schema" ? deleteItem : undefined}/>}
       />
+      {activeTab==="schema"&&
+      <TouchableOpacity onPress={()=>setShowForm(true)}>
+        <Text>Voeding toevoegen</Text>
+      </TouchableOpacity>
+}
+</>)
+      }
+
     </View>
   );
 }
