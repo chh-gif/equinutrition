@@ -7,12 +7,12 @@ import styles from "../styles/feedingPlanStyles";
 import { useFeeding } from "../context/FeedingContext";
 
 function FeedingPlanScreen() {
-  const [activeTab, setActiveTab] = useState("vandaag");
+  const [activeTab, setActiveTab] = useState<"vandaag"|"schema">("vandaag");
 
   const today = new Date().getDay();
 
   /* Hierist der Context*/
-  const { items } = useFeeding();
+  const { items, deleteItem} = useFeeding();
   const todayItems = items.filter((item) => item.days.includes(today));
 
   const visibleItems = activeTab === "vandaag" ? todayItems : items;
@@ -61,7 +61,7 @@ function FeedingPlanScreen() {
         data={visibleItems}
         contentContainerStyle={styles.list}
         keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => <FeedingRow item={item} />}
+        renderItem={({ item }) =>  <FeedingRow item={item} onDelete= {activeTab === "schema" ? deleteItem : undefined}/>}
       />
     </View>
   );

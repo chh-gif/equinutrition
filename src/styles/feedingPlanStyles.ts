@@ -98,6 +98,14 @@ const styles = StyleSheet.create({
     color: Colors.muted,
     marginTop: Spacing.xs,
   },
+  deleteButton: {
+  padding: Spacing.sm,
+  marginLeft: Spacing.sm,
+},
+
+deleteIcon: {
+  fontSize: 20,
+},
 });
 
 export default styles;
