@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FlatList, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import FeedingRow from "../components/FeedingRow";
 import FormView from "../components/FormView";
@@ -31,7 +32,7 @@ function FeedingPlanScreen() {
   const visibleItems = activeTab === "vandaag" ? todayItems : items;
 
   return (
-    <View style={styles.container}>
+   <SafeAreaView style={styles.container} edges={["bottom"]}>
       <Text style={styles.title}>Voederplan</Text>
 
       <View style={styles.tabContainer}>
@@ -85,14 +86,14 @@ function FeedingPlanScreen() {
         renderItem={({ item }) =>  <FeedingRow item={item} onDelete= {activeTab === "schema" ? deleteItem : undefined}/>}
       />
       {activeTab==="schema"&&
-      <TouchableOpacity onPress={()=>setShowForm(true)}>
-        <Text>Voeding toevoegen</Text>
+      <TouchableOpacity style={styles.addButton} onPress={()=>setShowForm(true)}>
+        <Text style={styles.addButtonText}> + Voeding toevoegen </Text>
       </TouchableOpacity>
 }
 </>)
       }
 
-    </View>
+    </SafeAreaView>
   );
 }
 
