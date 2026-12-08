@@ -1,24 +1,26 @@
 import { View, Text, TouchableOpacity, TextInput} from "react-native";
 import {useState} from "react";
+import { FormField } from "../types/formField";
 
 
 interface FormViewProps {
     title: string;
-    onSave: (name:string)=> void;
+    onSave: (values:Record<string, string>)=> void;
     onCancel:()=>void;
+    fields:FormField[];
 }
-const FormView = ({title,onSave,onCancel}: FormViewProps) =>{
-const [name, setName]= useState<string>("");
+const FormView = ({title,onSave,onCancel, fields}: FormViewProps) =>{
+const [values, setValues]= useState<Record<string,string>>({});
     return(
         <View>
             <Text>{title}</Text>
-            
-        <TextInput value={name} onChangeText={setName} placeholder="Naam"/>
-        
+            {fields.map(field =>(
+        <TextInput key= {field.key} value={values[field.key] || ""} onChangeText={(text)=>setValues({...values, [field.key]: text})} placeholder={field.label}/>
+))}
             <TouchableOpacity onPress={onCancel}>
 <Text>Annuleren</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={()=>onSave(name)}>
+            <TouchableOpacity onPress={()=>onSave(values)}>
                <Text> Opslaan</Text>
             </TouchableOpacity>
         </View>
