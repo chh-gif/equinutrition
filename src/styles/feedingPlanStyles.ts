@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
 
   // Liste
   list: {
-    paddingBottom: Spacing.xl,
+    paddingBottom: Spacing.md,
   },
 
   // Eine Zeile als Karte
@@ -98,14 +98,30 @@ const styles = StyleSheet.create({
     color: Colors.muted,
     marginTop: Spacing.xs,
   },
-  deleteButton: {
-  padding: Spacing.sm,
-  marginLeft: Spacing.sm,
-},
 
-deleteIcon: {
-  fontSize: 20,
-},
+  deleteButton: {
+    padding: Spacing.sm,
+    marginLeft: Spacing.sm,
+  },
+
+  deleteIcon: {
+    fontSize: 20,
+  },
+
+  // Button "Voeding toevoegen" unter der Liste
+  addButton: {
+    backgroundColor: Colors.primary,
+    borderRadius: 14,
+    paddingVertical: Spacing.md,
+    alignItems: "center",
+    marginTop: Spacing.sm,
+  },
+
+  addButtonText: {
+    color: Colors.white,
+    fontSize: 16,
+    fontWeight: "600",
+  },
 });
 
 export default styles;
