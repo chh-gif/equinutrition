@@ -9,9 +9,10 @@ interface FormViewProps {
     onSave: (values:Record<string, string>)=> void;
     onCancel:()=>void;
     fields:FormField[];
+    initialValues?: Record<string,string>;
 }
-const FormView = ({title,onSave,onCancel, fields}: FormViewProps) =>{
-const [values, setValues]= useState<Record<string,string>>({});
+const FormView = ({title,onSave,onCancel, fields, initialValues}: FormViewProps) =>{
+const [values, setValues]= useState<Record<string,string>>(initialValues||{});
     return(
         <ScrollView
       contentContainerStyle={styles.container}
@@ -34,7 +35,7 @@ const [values, setValues]= useState<Record<string,string>>({});
 <Text style={styles.cancelText}>Annuleren</Text>
             </TouchableOpacity >
             <TouchableOpacity style={[styles.button, styles.saveButton]} onPress={()=>onSave(values)}>
-               <Text  style={styles.saveText}> Opslaan</Text>
+               <Text  style={styles.saveText}>Opslaan</Text>
             </TouchableOpacity>
         </View>
     </ScrollView>
