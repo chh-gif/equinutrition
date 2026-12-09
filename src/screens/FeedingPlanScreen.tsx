@@ -31,7 +31,7 @@ const {tab} = useLocalSearchParams<{tab?: string}>();
   const today = new Date().getDay();
 
   /* Hierist der Context*/
-  const { items, deleteItem, addItem} = useFeeding();
+  const { items, deleteItem, addItem, updateItem} = useFeeding();
   const todayItems = items.filter((item) => item.days.includes(today));
 
   const visibleItems = activeTab === "vandaag" ? todayItems : items;
@@ -39,19 +39,23 @@ const {tab} = useLocalSearchParams<{tab?: string}>();
 const handleSave = (values: Record<string,string>)=>{
   if(!values.name) return;
  const newEntry : FeedingItem = {
-   id : Date.now(),
+   id : editingItem? editingItem.id : Date.now(),
    icon: values.icon || "🌱",
    name:values.name,
  times : values.times ? values.times.split(",").map(item=>item.trim()): null,
 amount: values.amount?  Number(values.amount): null,
 amountUnit: values.amountUnit ? values.amountUnit : null,
 comment: values.comment ? values.comment : null,
-alwaysAvailable: false,
-days: everyDay,
+alwaysAvailable: editingItem? editingItem.alwaysAvailable : false,
+days: editingItem? editingItem.days : everyDay,
  };
-    
-      addItem(newEntry);
+    if(editingItem){
+      updateItem(newEntry)}
+      else{
+      addItem(newEntry);}
       setShowForm(false);
+      /*hier wird der State wieder zurückgesetzt*/
+      setEditingItem(null);
     
 }
 /*zeigt beim Bearbeiten die Itemeinträge in der Form*/
@@ -113,18 +117,18 @@ const toFormValues = (item: FeedingItem): Record<string,string>=>{
    initialValues = {editingItem? toFormValues(editingItem): undefined}
    fields={feedingFields}
   onSave={handleSave}
- onCancel={()=>setShowForm(false)}/>
+ onCancel={()=>{setShowForm(false); setEditingItem(null)}}/>
 ) :
      (<>
      <FlatList
         data={visibleItems}
         contentContainerStyle={styles.list}
         keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) =>  <FeedingRow item={item} onEdit= {activeTab== "schema" ? (selected)=>{setEditingItem(selected); setShowForm(true)} : undefined} onDelete= {activeTab === "schema" ? deleteItem : undefined}/>}
+        renderItem={({ item }) =>  <FeedingRow item={item} onEdit= {activeTab=== "schema" ? (selected)=>{setEditingItem(selected); setShowForm(true)} : undefined} onDelete= {activeTab === "schema" ? deleteItem : undefined}/>}
       />
       {activeTab==="schema"&&
       <TouchableOpacity style={styles.addButton} onPress={()=>{setEditingItem(null); setShowForm(true)}}>
-        <Text style={styles.addButtonText}> + Voeding toevoegen </Text>
+        <Text style={styles.addButtonText}>+ Voeding toevoegen</Text>
       </TouchableOpacity>
 }
 </>)
