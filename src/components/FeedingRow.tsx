@@ -6,10 +6,11 @@ import styles from "../styles/feedingPlanStyles";
 
 interface FeedingRowProps {
     item: FeedingItem;
-    onDelete?: (id:number)=>void
+    onDelete?: (id:number)=>void;
+    onEdit?:(item:FeedingItem)=>void;
 }
 
-const FeedingRow = ({item, onDelete}: FeedingRowProps) => {
+const FeedingRow = ({item, onDelete,onEdit}: FeedingRowProps) => {
 
     const timesText = item.times !==null ? item.times.join(" | "): "";
     const amountText = item.amount !== null ? `${item.amount} ${item.amountUnit}`: "";
@@ -35,8 +36,14 @@ return(
     <Text style= {styles.rowComment}>
         {item.comment}
     </Text>}
+    </View>
+    {onEdit &&
+    (<TouchableOpacity style={styles.editButton} onPress={()=>onEdit(item)}>
+        <Text style={styles.editIcon}>✏️</Text>
+    </TouchableOpacity>)
+}
  
-</View>
+
   {onDelete && (<TouchableOpacity style= {styles.deleteButton} onPress={()=> onDelete(item.id)}>
     <Text style={styles.deleteIcon}>🗑️</Text>
     </TouchableOpacity>)}

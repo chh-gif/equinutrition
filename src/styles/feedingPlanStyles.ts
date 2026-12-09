@@ -122,6 +122,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "600",
   },
+  editButton: {
+  padding: Spacing.sm,
+},
+
+editIcon: {
+  fontSize: 20,
+},
 });
 
 export default styles;
