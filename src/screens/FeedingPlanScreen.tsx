@@ -54,6 +54,18 @@ days: everyDay,
       setShowForm(false);
     
 }
+/*zeigt beim Bearbeiten die Itemeinträge in der Form*/
+const toFormValues = (item: FeedingItem): Record<string,string>=>{
+
+  return{
+    name:item.name,
+    icon:item.icon,
+    times:item.times? (item.times).join(", "): "",
+    amount: item.amount !== null ? String(item.amount): "",
+    amountUnit: item.amountUnit || "",
+    comment:item.comment|| "",
+  };
+}
 
   return (
    <SafeAreaView style={styles.container} edges={["bottom"]}>
@@ -98,6 +110,7 @@ days: everyDay,
 {showForm ?
 ( <FormView
    title = {editingItem ? "Voeding bewerken" : "Voeding toevoegen"}
+   initialValues = {editingItem? toFormValues(editingItem): undefined}
    fields={feedingFields}
   onSave={handleSave}
  onCancel={()=>setShowForm(false)}/>
