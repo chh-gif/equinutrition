@@ -2,6 +2,7 @@ import React from "react";
 import { View, Text, TouchableOpacity}from "react-native";
 import { FeedingItem } from "../types/feedingItem";
 
+
 import styles from "../styles/feedingPlanStyles";
 
 interface FeedingRowProps {

@@ -87,7 +87,10 @@ loadHorses();
       <View style={styles.grid}>
         <TouchableOpacity
           style={styles.menuCard}
-          onPress={() => router.push("/feedingplan")}
+          onPress={() => router.push({
+            pathname: "/feedingplan",
+params: {tab: "schema"},
+        } )}
         >
           <Text style={styles.menuIcon}>📅</Text>
 
@@ -98,7 +101,9 @@ loadHorses();
 
         <TouchableOpacity
           style={styles.menuCard}
-          onPress={() => router.push("/feedingplan")}
+          onPress={() => router.push({
+            pathname: "/feedingplan",
+            params: {tab: "vandaag"}})}
         >
           <Text style={styles.menuIcon}>🕒</Text>
 

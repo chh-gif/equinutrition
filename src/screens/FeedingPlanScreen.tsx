@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FlatList, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useLocalSearchParams } from "expo-router";
 
 import FeedingRow from "../components/FeedingRow";
 import FormView from "../components/FormView";
@@ -21,9 +22,11 @@ const feedingFields:FormField[] = [
 ];
 
 function FeedingPlanScreen() {
-
-  const [activeTab, setActiveTab] = useState<"vandaag"|"schema">("vandaag");
+const {tab} = useLocalSearchParams<{tab?: string}>();
+  const [activeTab, setActiveTab] = useState<"vandaag"|"schema">(tab==="schema" ?"schema": "vandaag");
   const [showForm, setShowForm]= useState(false);
+  const [editingItem, setEditingItem]= useState<FeedingItem | null>(null);
+
 
   const today = new Date().getDay();
 
@@ -94,7 +97,7 @@ days: everyDay,
 
 {showForm ?
 ( <FormView
-   title="Voeding toevoegen" 
+   title = {editingItem ? "Voeding bewerken" : "Voeding toevoegen"}
    fields={feedingFields}
   onSave={handleSave}
  onCancel={()=>setShowForm(false)}/>
@@ -104,10 +107,10 @@ days: everyDay,
         data={visibleItems}
         contentContainerStyle={styles.list}
         keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) =>  <FeedingRow item={item} onDelete= {activeTab === "schema" ? deleteItem : undefined}/>}
+        renderItem={({ item }) =>  <FeedingRow item={item} onEdit= {activeTab== "schema" ? (selected)=>{setEditingItem(selected); setShowForm(true)} : undefined} onDelete= {activeTab === "schema" ? deleteItem : undefined}/>}
       />
       {activeTab==="schema"&&
-      <TouchableOpacity style={styles.addButton} onPress={()=>setShowForm(true)}>
+      <TouchableOpacity style={styles.addButton} onPress={()=>{setEditingItem(null); setShowForm(true)}}>
         <Text style={styles.addButtonText}> + Voeding toevoegen </Text>
       </TouchableOpacity>
 }
