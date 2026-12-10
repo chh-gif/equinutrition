@@ -26,10 +26,10 @@ export function FeedingProvider ({children}:{children:React.ReactNode}){
       useEffect(()=>{
         const loadItems= async() =>{
             /*lädt den Itemtext aus dem Speicher*/
-            const text= await AsyncStorage.getItem("feedingItems");
+            const text= await AsyncStorage.getItem("feedingItemsV2");
 
             /*aus Text wird Liste in State geschrieben*/
-            if(text){  setItems(JSON.parse(text))};
+            if(text){setItems(JSON.parse(text))};
 setLoaded(true);
         };
         loadItems();
@@ -40,7 +40,7 @@ setLoaded(true);
       /*solange nichts geladen ist, speichere nichts*/
       if(!loaded) return;
         /*speichert die Liste eines Items als ganzen Text*/
-AsyncStorage.setItem("feedingItems", JSON.stringify(items));
+AsyncStorage.setItem("feedingItemsV2", JSON.stringify(items));
         
     },[items, loaded]);
 

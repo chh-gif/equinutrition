@@ -129,6 +129,32 @@ const styles = StyleSheet.create({
 editIcon: {
   fontSize: 20,
 },
+
+card: {
+  backgroundColor: Colors.white,
+  borderRadius: 16,
+  padding: Spacing.md,
+  marginBottom: Spacing.si,
+  borderWidth: 1,
+  borderColor: Colors.border,
+},
+cardHeader: {
+  flexDirection: "row",
+  alignItems: "center",
+  marginBottom: Spacing.sm,
+},
+horseRow: {
+  flexDirection: "row",
+  alignItems: "center",
+  borderTopWidth: 1,
+  borderTopColor: Colors.border,
+  paddingVertical: Spacing.sm,
+},
+horseName: {
+  fontSize: 15,
+  fontWeight: "600",
+  color: Colors.text,
+},
 });
 
 export default styles;

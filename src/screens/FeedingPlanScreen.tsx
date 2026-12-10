@@ -32,7 +32,7 @@ const {tab} = useLocalSearchParams<{tab?: string}>();
 
   /* Hierist der Context*/
   const { items, deleteItem, addItem, updateItem} = useFeeding();
-  const todayItems = items.filter((item) => item.days.includes(today));
+  const todayItems = items.filter((item) => item.perHorse.some(entry=>entry.days.includes(today)));
 
   const visibleItems = activeTab === "vandaag" ? todayItems : items;
 

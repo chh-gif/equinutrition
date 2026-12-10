@@ -1,6 +1,8 @@
 import React from "react";
-import { View, Text, TouchableOpacity}from "react-native";
+import { View, Text}from "react-native";
 import { FeedingItem } from "../types/feedingItem";
+import HorseFeedingRow from "../components/HorseFeedingRow";
+import { useHorses } from "../context/HorseContext";
 
 
 import styles from "../styles/feedingPlanStyles";
@@ -12,43 +14,33 @@ interface FeedingRowProps {
 }
 
 const FeedingRow = ({item, onDelete,onEdit}: FeedingRowProps) => {
+const {horses} = useHorses();
 
-    const timesText = item.times !==null ? item.times.join(" | "): "";
-    const amountText = item.amount !== null ? `${item.amount} ${item.amountUnit}`: "";
-return(
-<View style={styles.row}>
-    <View style={styles.iconCircle}>
+
+
+const getHorseName = (horseId:number)=>{
+    const horse = horses.find((h) => h.id=== horseId);
+    return (horse? horse.name : "onbekend")
+}
+
+   return(
+<View style={styles.card}>
+    <View style={styles.cardHeader}>
+          <View style={styles.iconCircle}>
 <Text style={styles.icon}>{item.icon}</Text>
 </View>
-
-<View style={styles.rowContent}>
-    <Text style={styles.rowTitle}>{item.name}</Text>
-
-<Text style={styles.rowDetail}>
-    {item.alwaysAvailable ? "Altijd beschikbaar" : `${timesText} ${amountText}`}
-
-    </Text>
-   
-    
-      
-    
-    {/*nur abbilden wenn nicht null*/}
-    {item.comment && 
-    <Text style= {styles.rowComment}>
-        {item.comment}
-    </Text>}
-    </View>
-    {onEdit &&
-    (<TouchableOpacity style={styles.editButton} onPress={()=>onEdit(item)}>
-        <Text style={styles.editIcon}>✏️</Text>
-    </TouchableOpacity>)
-}
- 
-
-  {onDelete && (<TouchableOpacity style= {styles.deleteButton} onPress={()=> onDelete(item.id)}>
-    <Text style={styles.deleteIcon}>🗑️</Text>
-    </TouchableOpacity>)}
+<Text style={styles.rowTitle}>{item.name}</Text>
 </View>
+
+{item.perHorse.map((entry) => (
+    <HorseFeedingRow 
+    key={entry.horseId}
+    horseName={getHorseName(entry.horseId)}
+    entry={entry}
+    />
+    ))}
+    </View>
+    
 );
 
 };
