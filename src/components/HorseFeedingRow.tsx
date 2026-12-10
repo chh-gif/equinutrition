@@ -18,7 +18,7 @@ const HorseFeedingRow = ({horseName,entry,onEdit,onDelete}:HorseFeedingRowProps)
 return(
     <View style={styles.horseRow}>
         <View style={styles.rowContent}>
-        <Text style={styles.horseDetail}>{horseName}</Text>
+        <Text style={styles.horseName}>{horseName}</Text>
         <Text style={styles.rowDetail}>
             {entry.alwaysAvailable ? "Altijd beschikbaar" : `${timesText} ${amountText}`}
         </Text>

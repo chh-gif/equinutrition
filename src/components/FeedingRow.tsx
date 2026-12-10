@@ -6,14 +6,15 @@ import { useHorses } from "../context/HorseContext";
 
 
 import styles from "../styles/feedingPlanStyles";
+import { HorseFeeding } from "../types/horseFeeding";
 
 interface FeedingRowProps {
     item: FeedingItem;
-    onDelete?: (id:number)=>void;
-    onEdit?:(item:FeedingItem)=>void;
+    onDeleteEntry?: (item:FeedingItem, entry:HorseFeeding)=>void;
+    onEditEntry?:(item:FeedingItem, entry:HorseFeeding)=>void;
 }
 
-const FeedingRow = ({item, onDelete,onEdit}: FeedingRowProps) => {
+const FeedingRow = ({item, onDeleteEntry,onEditEntry}: FeedingRowProps) => {
 const {horses} = useHorses();
 
 
@@ -37,6 +38,8 @@ const getHorseName = (horseId:number)=>{
     key={entry.horseId}
     horseName={getHorseName(entry.horseId)}
     entry={entry}
+    onEdit={onEditEntry ? () => onEditEntry(item, entry):undefined}
+    onDelete = {onDeleteEntry? () => onDeleteEntry(item,entry) :undefined}
     />
     ))}
     </View>

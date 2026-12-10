@@ -11,52 +11,94 @@ import { useFeeding } from "../context/FeedingContext";
 import { FormField } from "../types/formField";
 import { FeedingItem } from "../types/feedingItem";
 import {everyDay} from "../data/feedingItems";
+import { HorseFeeding } from "../types/horseFeeding";
+import { useHorses } from "../context/HorseContext";
+
 
 const feedingFields:FormField[] = [
 {key: "name", label: "Naam"},
 {key: "icon", label: "Icoon (emoji)"},
-{key: "times", label: "Tijden (08:00, 12:00)"},
+];
+
+const entryFields: FormField[]= [
+  {key: "times", label: "Tijden (08:00, 12:00)"},
 {key: "amount", label: "Hoeveelheid"},
 {key: "amountUnit", label: "Eenheid (kg,g,l)"},
 {key: "comment", label: "Opmerking"}
-];
+]
 
 function FeedingPlanScreen() {
 const {tab} = useLocalSearchParams<{tab?: string}>();
   const [activeTab, setActiveTab] = useState<"vandaag"|"schema">(tab==="schema" ?"schema": "vandaag");
   const [showForm, setShowForm]= useState(false);
   const [editingItem, setEditingItem]= useState<FeedingItem | null>(null);
-
+const [editingEntry,setEditingEntry]= useState<HorseFeeding |null>(null);
 
   const today = new Date().getDay();
 
   /* Hierist der Context*/
   const { items, deleteItem, addItem, updateItem} = useFeeding();
   const todayItems = items.filter((item) => item.perHorse.some(entry=>entry.days.includes(today)));
+const {horses}= useHorses();
 
   const visibleItems = activeTab === "vandaag" ? todayItems : items;
 
+
 const handleSave = (values: Record<string,string>)=>{
-  if(!values.name) return;
- const newEntry : FeedingItem = {
-   id : editingItem? editingItem.id : Date.now(),
-   icon: values.icon || "🌱",
-   name:values.name,
+  if(editingEntry && editingItem) {
+ const updatedEntry : HorseFeeding = {
+   horseId : editingEntry.horseId,
  times : values.times ? values.times.split(",").map(item=>item.trim()): null,
 amount: values.amount?  Number(values.amount): null,
 amountUnit: values.amountUnit ? values.amountUnit : null,
 comment: values.comment ? values.comment : null,
-alwaysAvailable: editingItem? editingItem.alwaysAvailable : false,
-days: editingItem? editingItem.days : everyDay,
+alwaysAvailable: editingEntry.alwaysAvailable,
+days: editingEntry.days,
  };
-    if(editingItem){
-      updateItem(newEntry)}
-      else{
-      addItem(newEntry);}
-      setShowForm(false);
+ const newPerHorse =editingItem.perHorse.map((entry)=>
+entry.horseId === updatedEntry.horseId ? updatedEntry : entry
+);
+
+   updateItem({...editingItem,perHorse: newPerHorse});
+     
+     
+    
+}
+else {
+  if(!values.name) return;
+
+  const newEntries:HorseFeeding[] = horses.map((horse) =>({
+    horseId: horse.id,
+    times:null,
+    amount:null,
+    amountUnit: null,
+    comment: null,
+    alwaysAvailable:false,
+    days:everyDay,
+  }));
+
+  const newItem: FeedingItem = {
+    id: Date.now(),
+    icon: values.icon || "🌱",
+    name: values.name,
+    perHorse:newEntries,
+  };
+  addItem(newItem);
+}
+ setShowForm(false);
       /*hier wird der State wieder zurückgesetzt*/
       setEditingItem(null);
-    
+      setEditingEntry(null);
+};
+
+const handleDeleteEntry = (item: FeedingItem, entry:HorseFeeding)=>{
+  const newPerHorse = item.perHorse.filter((e) => e.horseId !== entry.horseId);
+
+  if(newPerHorse.length === 0){
+    deleteItem(item.id);
+  } else {
+    updateItem({...item, perHorse: newPerHorse});
+  }
 }
 /*zeigt beim Bearbeiten die Itemeinträge in der Form*/
 const toFormValues = (item: FeedingItem): Record<string,string>=>{
@@ -64,11 +106,17 @@ const toFormValues = (item: FeedingItem): Record<string,string>=>{
   return{
     name:item.name,
     icon:item.icon,
-    times:item.times? (item.times).join(", "): "",
-    amount: item.amount !== null ? String(item.amount): "",
-    amountUnit: item.amountUnit || "",
-    comment:item.comment|| "",
+  
   };
+}
+
+const toEntryFormValues = (entry: HorseFeeding): Record<string,string>=>{
+  return{
+  times:entry.times? (entry.times).join(", "): "",
+    amount: entry.amount !== null ? String(entry.amount): "",
+    amountUnit: entry.amountUnit || "",
+    comment:entry.comment|| "",
+};
 }
 
   return (
@@ -114,20 +162,26 @@ const toFormValues = (item: FeedingItem): Record<string,string>=>{
 {showForm ?
 ( <FormView
    title = {editingItem ? "Voeding bewerken" : "Voeding toevoegen"}
-   initialValues = {editingItem? toFormValues(editingItem): undefined}
-   fields={feedingFields}
+   
+   fields={editingEntry ? entryFields : feedingFields}
+   initialValues={editingEntry ? toEntryFormValues(editingEntry) : undefined}
   onSave={handleSave}
- onCancel={()=>{setShowForm(false); setEditingItem(null)}}/>
+ onCancel={()=>{setShowForm(false); setEditingItem(null); setEditingEntry(null);}}/>
 ) :
      (<>
      <FlatList
         data={visibleItems}
         contentContainerStyle={styles.list}
         keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) =>  <FeedingRow item={item} onEdit= {activeTab=== "schema" ? (selected)=>{setEditingItem(selected); setShowForm(true)} : undefined} onDelete= {activeTab === "schema" ? deleteItem : undefined}/>}
+        renderItem={({ item }) =>  
+        <FeedingRow
+         item={item}
+         onEditEntry= {activeTab=== "schema" ? (selectedItem,selectedEntry)=>{setEditingItem(selectedItem);setEditingEntry(selectedEntry);setShowForm(true);} : undefined}
+         onDeleteEntry={activeTab === "schema" ? handleDeleteEntry : undefined}
+         />}
       />
       {activeTab==="schema"&&
-      <TouchableOpacity style={styles.addButton} onPress={()=>{setEditingItem(null); setShowForm(true)}}>
+      <TouchableOpacity style={styles.addButton} onPress={()=>{setEditingItem(null); setEditingEntry(null);setShowForm(true)}}>
         <Text style={styles.addButtonText}>+ Voeding toevoegen</Text>
       </TouchableOpacity>
 }
