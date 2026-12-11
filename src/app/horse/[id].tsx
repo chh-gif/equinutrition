@@ -10,17 +10,65 @@ import {
 } from "react-native";
 
 import { useLocalSearchParams, router } from "expo-router";
+
+
 import { supabase } from "../../lib/supabase";
-
 import styles from "../../styles/horseStyles";
-
 import{Horse} from "../../types/horse";
+import FormView from "../../components/FormView";
+import {FormField} from "../../types/formField";
 
-function HorseDetailScreen() {
+const horseFields: FormField[]= [
+  {key:"name",label: "Naam"},
+  {key:"breed",label:"Ras"},
+  {key:"weight",label:"Gewicht(kg)"},
+  {key:"height",label:"Hoogte (cm)"},
+  {key:"age",label:"Leeftijd (jaar)"},
+];
+
+const HorseDetailScreen= ()=>{
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const [horse, setHorse] = useState<Horse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [showForm,setShowForm] = useState(false);
+
+  const toFormValues = (h:Horse): Record<string,string> => {
+    return{
+      name: h.name,
+      breed: h.breed || "",
+      weight: (h.weight!==null ? String(h.weight) : ""),
+      height: (h.height!==null ? String(h.height) : ""),
+      age: (h.age!==null ? String( h.age) : ""),
+    }
+  }
+
+/* Supabase-Teil: AI generiert */
+const handleSave = async (values: Record<string, string>) => {
+  if (!horse || !values.name) return;
+
+  const { data, error } = await supabase
+    .from("horses")
+    .update({
+      name: values.name,
+      breed: values.breed || null,
+      weight: values.weight ? Number(values.weight) : null,
+      height: values.height ? Number(values.height) : null,
+      age: values.age ? Number(values.age) : null,
+    })
+    .eq("id", horse.id)
+    .select()
+    .single();
+
+  if (error) {
+    console.error("Fout bij opslaan:", error.message);
+    return;
+  }
+
+  setHorse(data as Horse);
+  setShowForm(false);
+};
+/* Supabase-Teil: bis hierhin */
 
   useEffect(() => {
     async function loadHorse() {
@@ -65,6 +113,18 @@ function HorseDetailScreen() {
     );
   }
 
+if(showForm){
+  return(
+    <FormView 
+    title="Paard bewerken"
+    fields={horseFields}
+    initialValues={toFormValues(horse)}
+    onSave={handleSave}
+    onCancel={()=> setShowForm(false)}
+    />
+  )
+}
+
   return (
     <ScrollView style={styles.container}>
       <TouchableOpacity onPress={() => router.back()}>
@@ -87,6 +147,9 @@ function HorseDetailScreen() {
       )}
 
       <Text style={styles.title}>{horse.name}</Text>
+<TouchableOpacity onPress={() => setShowForm(true)}>
+  <Text>✏️ Bewerken </Text>
+</TouchableOpacity>
 
       <Text style={styles.label}>Ras: {horse.breed ?? "-"}</Text>
       <Text style={styles.label}>
