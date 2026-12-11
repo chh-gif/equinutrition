@@ -17,6 +17,7 @@ import styles from "../../styles/horseStyles";
 import{Horse} from "../../types/horse";
 import FormView from "../../components/FormView";
 import {FormField} from "../../types/formField";
+import { useHorses } from "../../context/HorseContext";
 
 const horseFields: FormField[]= [
   {key:"name",label: "Naam"},
@@ -28,6 +29,7 @@ const horseFields: FormField[]= [
 
 const HorseDetailScreen= ()=>{
   const { id } = useLocalSearchParams<{ id: string }>();
+  const {updateHorse}= useHorses();
 
   const [horse, setHorse] = useState<Horse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -66,6 +68,7 @@ const handleSave = async (values: Record<string, string>) => {
   }
 
   setHorse(data as Horse);
+  updateHorse(data as Horse);
   setShowForm(false);
 };
 /* Supabase-Teil: bis hierhin */

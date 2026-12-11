@@ -4,6 +4,7 @@ import {supabase} from "../lib/supabase";
 
 interface HorseContextType {
     horses: Horse[];
+    updateHorse: (horse:Horse)=> void;
 }
 const HorseContext = createContext<HorseContextType | undefined>(undefined);
 
@@ -29,8 +30,14 @@ export function HorseProvider({children}:{children:React.ReactNode}){
 
 /*Supabase-Teil:bis hierhin*/
 
+const updateHorse= (horse:Horse)=>{
+    setHorses(horses.map(horseCurrent => horseCurrent.id=== horse.id ? horse : horseCurrent));
+
+};
+
+
     return(
-        <HorseContext.Provider value={{horses}}>{children}</HorseContext.Provider>
+        <HorseContext.Provider value={{horses, updateHorse}}>{children}</HorseContext.Provider>
     );
 }
 
