@@ -131,6 +131,11 @@ const styles = StyleSheet.create({
   bottomHero: {
     display: "none",
   },
+
+  horseListWrapper: {
+  flexGrow: 0,
+  height: 115,
+},
 });
 
 export default styles;

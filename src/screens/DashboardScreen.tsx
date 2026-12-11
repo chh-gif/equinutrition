@@ -1,5 +1,5 @@
 
-import React,{useEffect,useState} from "react";
+import React from "react";
 import {
   View,
   Text,
@@ -10,25 +10,12 @@ import {
 
 import { router } from "expo-router";
 import styles from "../styles/dashboardStyles";
-import {supabase} from "../lib/supabase";
-import {Horse} from "../types/horse";
+import {useHorses} from "../context/HorseContext";
 
 function DashboardScreen() {
-  const[horses, setHorses]= useState<Horse[]>([]);
 
-  useEffect(()=>{
-    async function loadHorses(){
-  
-            const {data, error} = await supabase.from("horses").select("*").order("id");
-            if(error) {
-              console.error("Error while loading horses:", error.message);
-              return;
-            }
 
-setHorses(data ?? [])
-}
-loadHorses();
-},[]);
+const {horses} = useHorses();
 
   return (
     <View style={styles.container}>
@@ -48,7 +35,7 @@ loadHorses();
       data={horses}
       horizontal
       /*Größe der Flatlist begrenzen*/
-      style={{flexGrow:0,height: 115}}
+      style={styles.horseListWrapper}
       /*KLeiner Scrollbalken ausgelendet*/
       showsHorizontalScrollIndicator={false}
       /*Zuweisung des keys, hier id, die in einen string umgewandelt wird*/
