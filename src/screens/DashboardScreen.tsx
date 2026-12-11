@@ -11,22 +11,28 @@ import {
 import { router } from "expo-router";
 import styles from "../styles/dashboardStyles";
 import {useHorses} from "../context/HorseContext";
+import { useFeeding } from "../context/FeedingContext";
 
 function DashboardScreen() {
 
 
 const {horses} = useHorses();
+const {items} = useFeeding();
+
+const today = new Date().getDay();
+const todayCount = items.filter((item)=>item.perHorse.some((entry)=>entry.days.includes(today))).length;
 
   return (
     <View style={styles.container}>
-
+<View style={styles.dashboardHero}>
       <Image 
       source={require("../assets/images/login_hero.png")}
-      style={styles.dashboardHero}
+      style={styles.dashboardHeroImage}
       resizeMode="cover"
       />
+      </View>
       <Text style={styles.greeting}>
-        Hallo, Max 👋
+        Hallo 👋
       </Text>
 
 <Text style={styles.sectionTitle}>Mijn paarden</Text>
@@ -122,11 +128,7 @@ params: {tab: "schema"},
         </TouchableOpacity>
       </View>
 
-      {/* Achtergrondafbeelding */}
-      <Image
-        source={require("../assets/images/login_hero.png")}
-        style={styles.bottomHero}
-      />
+  
 
       {/* Vandaag */}
       <View style={styles.todayCard}>
@@ -135,7 +137,7 @@ params: {tab: "schema"},
         </Text>
 
         <Text style={styles.todayText}>
-          3 voedermomenten gepland
+          {todayCount} voedermomenten gepland
         </Text>
       </View>
     </View>

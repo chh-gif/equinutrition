@@ -120,17 +120,23 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
 
-  dashboardHero: {
+dashboardHero: {
   height: 140,
+  overflow: "hidden",
   alignSelf: "stretch",
   marginHorizontal: -20,
   marginTop: -24,
   marginBottom: 18,
 },
 
-  bottomHero: {
-    display: "none",
-  },
+dashboardHeroImage: {
+  position: "absolute",
+  bottom: 0,
+  width: "100%",
+  height: 260,
+},
+
+
 
   horseListWrapper: {
   flexGrow: 0,
