@@ -3,6 +3,7 @@ import { FlatList, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams } from "expo-router";
 
+
 import FeedingRow from "../components/FeedingRow";
 import FormView from "../components/FormView";
 import styles from "../styles/feedingPlanStyles";
@@ -118,6 +119,7 @@ const toEntryFormValues = (entry: HorseFeeding): Record<string,string>=>{
     comment:entry.comment|| "",
 };
 }
+
 
   return (
    <SafeAreaView style={styles.container} edges={["bottom"]}>

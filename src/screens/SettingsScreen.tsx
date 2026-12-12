@@ -1,8 +1,22 @@
 import React from "react";
-import { View, Text, Switch } from "react-native";
+import { View, Text, Switch,TouchableOpacity } from "react-native";
 import styles from "../styles/settingsStyles";
+import * as Print from "expo-print";
+
+import { buildFeedingHtml } from "../utils/feedingPdf";
+import {useHorses} from "../context/HorseContext";
+import {useFeeding} from "../context/FeedingContext";
 
 function SettingsScreen() {
+const {horses} =useHorses();
+const {items}=useFeeding();
+  
+const handlePrint = async () => {
+  await Print.printAsync({
+    html: buildFeedingHtml(horses,items),
+    orientation: Print.Orientation.landscape,
+  });
+};
   return (
     <View
       style={{
@@ -37,6 +51,11 @@ function SettingsScreen() {
       </Text>
 
       <Switch value={false} />
+
+<TouchableOpacity onPress={handlePrint}>
+  <Text>📄 Voerschema afdrukken</Text>
+</TouchableOpacity>
+
     </View>
   );
 }

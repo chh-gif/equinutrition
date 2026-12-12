@@ -3,7 +3,7 @@ import{Alert, Text, TouchableOpacity} from "react-native";
 import * as ImagePicker from "expo-image-picker";
 interface PhotoButtonProps{
     onPick:(uri: string) =>void;
-    source: "library"|"camera";
+    
 }
 
 const PhotoButton = ({onPick}:PhotoButtonProps)=>{
@@ -18,8 +18,7 @@ if(!permission.granted){
 const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ["images"],
     allowsEditing: false,
-    /*Ausschnitt ist ein Quadrat
-    aspect: [1,1],
+    
     /*Ausschnitt wird verkleinert*/
     quality: 0.7,
 });
