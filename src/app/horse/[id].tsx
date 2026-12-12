@@ -18,6 +18,8 @@ import{Horse} from "../../types/horse";
 import FormView from "../../components/FormView";
 import {FormField} from "../../types/formField";
 import { useHorses } from "../../context/HorseContext";
+import PhotoButton from "../../components/PhotoButton";
+import { saveHorsePhoto } from "../../services/horseService";
 
 const horseFields: FormField[]= [
   {key:"name",label: "Naam"},
@@ -45,6 +47,16 @@ const HorseDetailScreen= ()=>{
     }
   }
 
+  const handlePhoto = async (uri:string)=>{
+    if(!horse) return;
+   
+    const updatedHorse = await saveHorsePhoto(horse.id, uri);
+
+    if(updatedHorse !== null){
+      setHorse(updatedHorse);
+    updateHorse(updatedHorse);
+  }
+  }
 /* Supabase-Teil: AI generiert */
 const handleSave = async (values: Record<string, string>) => {
   if (!horse || !values.name) return;
@@ -148,6 +160,8 @@ if(showForm){
           resizeMode="cover"
         />
       )}
+
+      <PhotoButton onPick={handlePhoto} />
 
       <Text style={styles.title}>{horse.name}</Text>
 <TouchableOpacity onPress={() => setShowForm(true)}>
