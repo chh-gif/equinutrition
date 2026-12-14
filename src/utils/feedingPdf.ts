@@ -1,13 +1,56 @@
 
 import {Horse} from "../types/horse";
 import { FeedingItem } from "../types/feedingItem";
+import { HorseFeeding } from "../types/horseFeeding";
 
 
 export const buildFeedingHtml = (horses: Horse[],items: FeedingItem[]): string => {
   
+
+
+
+
 const getHorseName= (horseId:number):string => {
     const horse = horses.find((h)=>h.id === horseId);
     return horse ? horse.name : "Onbekend";
+}
+
+const getAmountText= (entry:HorseFeeding) : string =>{
+
+ if( entry.alwaysAvailable){
+ return "Altijd beschikbaar";
+ } 
+ else if(entry.amount !== null){
+  return `${entry.amount} ${entry.amountUnit || ""}`;
+ }
+ else {
+  return "-";
+ }   
+} 
+
+const getDaysText = (days: number[]): string=> {
+const dayNames = ["zo","ma","di", "wo", "do","vr","za"];
+
+if (days.length === 7){
+  return "Dagelijks";
+}
+return days.map((day)=>dayNames[day]).join(", ");
+
+}
+
+const getTimesText = (times : string[]| null): string =>{
+if(times === null || times?.length === 0){
+  return "";
+}
+
+return times.join(", ");
+}
+
+const getFrequencyText = (entry:HorseFeeding): string =>{
+if (entry.alwaysAvailable){
+  return "Doorlopend";
+}
+return `${getDaysText(entry.days)} <br> ${getTimesText(entry.times)}`;
 }
 
 const feedRows = 
@@ -16,8 +59,8 @@ items.map((item)=>{
         (entry) => {
             return `<tr>
             <td> ${getHorseName(entry.horseId)}</td>
-            <td></td>
-            <td></td>
+             <td>${getAmountText(entry)}</td>
+            <td>${getFrequencyText(entry)}</td>
             <td>${entry.comment || ""}</td>
             </tr>`;
         }
@@ -38,6 +81,7 @@ items.map((item)=>{
   })
   .join("");
   
+
     return `
     <html>
       <head>
@@ -73,7 +117,7 @@ items.map((item)=>{
         </thead>
         <tbody>
           ${feedRows}
-          </body>
+          </tbody>
           </table>
 
         <p class="footer">
