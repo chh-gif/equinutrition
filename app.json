@@ -32,8 +32,16 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+       
     ],
+     [
+  "expo-image-picker",
+  {
+    "photosPermission": "EquiNutrition heeft toegang tot je foto's nodig om een foto van je paard te kiezen.",
+    "cameraPermission": "EquiNutrition heeft toegang tot je camera nodig om een foto van je paard te maken."
+  }
+]
+      ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true

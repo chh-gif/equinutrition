@@ -3,36 +3,62 @@ import{Alert, Text, TouchableOpacity} from "react-native";
 import * as ImagePicker from "expo-image-picker";
 interface PhotoButtonProps{
     onPick:(uri: string) =>void;
+    source: "library" |"camera";
     
 }
 
-const PhotoButton = ({onPick}:PhotoButtonProps)=>{
+const PhotoButton = ({onPick, source}:PhotoButtonProps)=>{
     const handlePress = async() =>{
        
-        /*Anfrage nach Zugriff auf das Handy */
-const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-if(!permission.granted){
-    Alert.alert("Geen toegang", "Geen toegang tot de foto's in de instellingen van je telefoon om een foto te kiezen ");
+if(source ==="camera"){
+const permissionCamera = await ImagePicker.requestCameraPermissionsAsync();
+if(!permissionCamera.granted){
+    Alert.alert("Geen toegang", "Geen toegang tot je camera in de instellingen van je telefoon om een foto te maken ");
     return;
 }
-const result = await ImagePicker.launchImageLibraryAsync({
+
+    const cameraResult = await ImagePicker.launchCameraAsync({
     mediaTypes: ["images"],
     allowsEditing: false,
     
     /*Ausschnitt wird verkleinert*/
-    quality: 0.7,
+    quality: 0.4,
 });
 
-if(result.canceled){
+  if(cameraResult.canceled){
     return;
 }
-/* 0tes Foto weiterleiten */
-onPick(result.assets[0].uri)
-    }
 
+/* 0tes Foto weiterleiten */
+onPick(cameraResult.assets[0].uri)
+     
+} else {
+        /*Anfrage nach Zugriff auf das Handy */
+const permissionImage = await ImagePicker.requestMediaLibraryPermissionsAsync();
+if(!permissionImage.granted){
+    Alert.alert("Geen toegang", "Geen toegang tot de foto's in de instellingen van je telefoon om een foto te kiezen ");
+    return;
+}
+
+const libraryResult = await ImagePicker.launchImageLibraryAsync({
+    mediaTypes: ["images"],
+    allowsEditing: false,
+    
+    /*Ausschnitt wird verkleinert*/
+    quality: 0.4,
+});
+
+if(libraryResult.canceled){
+    return;
+}
+
+/* 0tes Foto weiterleiten */
+onPick(libraryResult.assets[0].uri)
+    }
+    }
     return(
         <TouchableOpacity onPress={handlePress}>
-            <Text>📷 Foto kiezen</Text>
+            <Text>{source ==="camera"? "📸 Foto maken": "📷 Foto kiezen"}</Text>
         </TouchableOpacity>
     );
 }

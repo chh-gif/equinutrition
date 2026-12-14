@@ -161,7 +161,8 @@ if(showForm){
         />
       )}
 
-      <PhotoButton onPick={handlePhoto} />
+      <PhotoButton source = "camera"  onPick={handlePhoto} />
+      <PhotoButton source = "library"  onPick={handlePhoto} />
 
       <Text style={styles.title}>{horse.name}</Text>
 <TouchableOpacity onPress={() => setShowForm(true)}>
