@@ -1,4 +1,4 @@
-import React from "react";
+import React,{useState} from "react";
 import {
   View,
   Text,
@@ -9,8 +9,29 @@ import {
 
 import { router } from "expo-router";
 import styles from "../styles/loginStyles";
+import{supabase} from "../lib/supabase";
 
 function LoginScreen() {
+const [email,setEmail] = useState("");
+const [password, setPassword] =useState("");
+const [errorMessage, setErrorMessage]= useState("");
+
+const handleLogin = async () => {
+  const {error} = await supabase.auth.signInWithPassword({
+    email:email,
+    password: password,
+  });
+
+  if(error !== null){
+    setErrorMessage("Emailadres of wachtwoord klopt niet.");
+    return;
+  }
+  else{
+    setErrorMessage("");
+    router.replace("/dashboard");
+  }
+}
+
   return (
     <View style={styles.container}>
       <Image
@@ -28,34 +49,34 @@ function LoginScreen() {
         </Text>
 
         <TextInput
+        value={email}
+        onChangeText={setEmail}
+        autoCapitalize="none"
+        keyboardType="email-address"
           placeholder="E-mailadres"
           style={styles.input}
         />
 
         <TextInput
+        value= {password}
+        onChangeText={setPassword}
+        secureTextEntry
           placeholder="Wachtwoord"
-          secureTextEntry
           style={styles.input}
         />
-
+{errorMessage !== ""&&<Text>{errorMessage}</Text>}
         <TouchableOpacity
           style={styles.loginButton}
-          onPress={() => router.push("/dashboard")}
+          onPress={handleLogin}
         >
           <Text style={styles.loginButtonText}>
             Inloggen
           </Text>
         </TouchableOpacity>
 
-        <Text style={styles.registerText}>
-          Nog geen account?
-        </Text>
+       
 
-        <TouchableOpacity style={styles.registerButton}>
-          <Text style={styles.registerButtonText}>
-            Account aanmaken
-          </Text>
-        </TouchableOpacity>
+        
       </View>
     </View>
   );
