@@ -1,16 +1,28 @@
 import React from "react";
-import { View, Text, Switch,TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity } from "react-native";
 import styles from "../styles/settingsStyles";
 import * as Print from "expo-print";
 
 import { buildFeedingHtml } from "../utils/feedingPdf";
 import {useHorses} from "../context/HorseContext";
 import {useFeeding} from "../context/FeedingContext";
+import {router}from "expo-router";
+import {supabase} from "../lib/supabase";
 
 function SettingsScreen() {
 const {horses} =useHorses();
 const {items}=useFeeding();
   
+/*AI generierter Code*/
+const handleLogout = async () =>{
+  /*Löscht die aktuelle Sitzung aus AsyncStore*/
+  await supabase.auth.signOut();
+
+  router.replace("/");
+}
+/*AI generierter Code Ende*/
+
+
 const handlePrint = async () => {
   await Print.printAsync({
     html: buildFeedingHtml(horses,items),
@@ -26,10 +38,6 @@ const handlePrint = async () => {
       >
         ⚙️ Instellingen
       </Text>
-
-   
-
-     
       
 
 <TouchableOpacity style = {styles.settingItem} onPress={handlePrint}>
@@ -37,6 +45,11 @@ const handlePrint = async () => {
 <Text style={styles.settingDescription}>
         Maak een PDF van het voerschema om op te hangen in de stal.
       </Text>
+</TouchableOpacity>
+
+<TouchableOpacity style={styles.settingItem} onPress={handleLogout}>
+  <Text style={styles.settingTitle}>🚪 Uitloggen </Text>
+  <Text style={styles.settingDescription}>Meld je af van EquiNutrition.</Text>
 </TouchableOpacity>
 
     </View>

@@ -1,4 +1,4 @@
-import React,{useState} from "react";
+import React,{useState, useEffect} from "react";
 import {
   View,
   Text,
@@ -15,6 +15,19 @@ function LoginScreen() {
 const [email,setEmail] = useState("");
 const [password, setPassword] =useState("");
 const [errorMessage, setErrorMessage]= useState("");
+
+useEffect(()=>{
+  const checkSession = async () =>{
+    /*Supabase-Teil: AI generiert */
+    const {data}= await supabase.auth.getSession();
+    /*Supabase-Teil: bis hierhin */
+
+    if(data.session!== null){
+      router.replace("/dashboard");
+    }
+  };
+  checkSession();
+},[]);
 
 const handleLogin = async () => {
   const {error} = await supabase.auth.signInWithPassword({
