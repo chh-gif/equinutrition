@@ -21,6 +21,8 @@ const styles = StyleSheet.create({
     padding: Spacing.ir,
     borderRadius: 12,
     marginBottom: 12,
+    borderWidth: 1,
+borderColor: Colors.border,
   },
 
   settingTitle: {

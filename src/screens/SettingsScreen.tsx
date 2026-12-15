@@ -19,41 +19,24 @@ const handlePrint = async () => {
 };
   return (
     <View
-      style={{
-        flex: 1,
-        backgroundColor: "#FFF8F3",
-        padding: 20,
-      }}
+      style={styles.container}
     >
       <Text
-        style={{
-          fontSize: 28,
-          fontWeight: "bold",
-          marginBottom: 20,
-        }}
+        style={styles.title}
       >
         ⚙️ Instellingen
       </Text>
 
-      <Text style={{ marginBottom: 10 }}>
-        Meldingen
+   
+
+     
+      
+
+<TouchableOpacity style = {styles.settingItem} onPress={handlePrint}>
+  <Text style={styles.settingTitle}>📄 Voerschema afdrukken</Text>
+<Text style={styles.settingDescription}>
+        Maak een PDF van het voerschema om op te hangen in de stal.
       </Text>
-
-      <Switch value={true} />
-
-      <Text
-        style={{
-          marginTop: 30,
-          marginBottom: 10,
-        }}
-      >
-        Donkere modus
-      </Text>
-
-      <Switch value={false} />
-
-<TouchableOpacity onPress={handlePrint}>
-  <Text>📄 Voerschema afdrukken</Text>
 </TouchableOpacity>
 
     </View>
