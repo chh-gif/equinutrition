@@ -1,5 +1,6 @@
 import { StyleSheet } from "react-native";
 import { Colors } from "../theme/colors";
+import {Spacing} from "../theme/spacing";
 
 const styles = StyleSheet.create({
   container: {
@@ -56,6 +57,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#E9E2DB",
   },
+  errorText: {
+  color: Colors.danger,
+  marginBottom: Spacing.sm,
+  textAlign: "center",
+},
 
   loginButton: {
     backgroundColor: Colors.primary,

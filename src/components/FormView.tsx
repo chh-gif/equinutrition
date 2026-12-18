@@ -21,12 +21,14 @@ const [values, setValues]= useState<Record<string,string>>(initialValues||{});
         
             <Text style={styles.title}>{title}</Text>
             {fields.map(field =>(
+                <View key={field.key}>
+                    <Text style={styles.label}>{field.label}</Text>
         <TextInput
-         key= {field.key} 
          value={values[field.key] || ""}
          style={styles.input}
          onChangeText={(text)=>setValues({...values, [field.key]: text})}
           placeholder={field.label}/>
+          </View>
 ))}
  <View style={styles.buttonRow}>
             <TouchableOpacity 

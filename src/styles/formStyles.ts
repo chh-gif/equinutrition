@@ -15,6 +15,13 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
 
+  label: {
+  fontSize: 14,
+  fontWeight: "600",
+  color: Colors.muted,
+  marginBottom: Spacing.xs,
+},
+
   input: {
     backgroundColor: Colors.white,
     borderWidth: 1,

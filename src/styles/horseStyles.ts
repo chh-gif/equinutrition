@@ -22,24 +22,74 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 
-  input: {
-    backgroundColor: Colors.white,
-    padding: Spacing.si,
-    borderRadius: 12,
-    marginBottom: 15,
-  },
+  photo: {
+  width: "100%",
+  height: 220,
+  borderRadius: 16,
+  marginBottom: Spacing.md,
+},
 
-  button: {
-    backgroundColor: Colors.primary,
-    padding: Spacing.md,
-    borderRadius: 12,
-  },
+photoRow: {
+  flexDirection: "row",
+  gap: Spacing.sm,
+  marginBottom: Spacing.ir,
+},
 
-  buttonText: {
-    color: Colors.white,
-    textAlign: "center",
-    fontWeight: "bold",
-  },
+backText: {
+  color: Colors.primary,
+  fontWeight: "600",
+  marginBottom: Spacing.md,
+},
+
+editButton: {
+  backgroundColor: Colors.secondary,
+  padding: Spacing.si,
+  borderRadius: 12,
+  alignItems: "center",
+  marginBottom: Spacing.md,
+},
+
+editButtonText: {
+  color: Colors.primary,
+  fontWeight: "600",
+},
+
+horseName: {
+  fontSize: 24,
+  fontWeight: "bold",
+  color: Colors.text,
+  marginBottom: Spacing.md,
+},
+
+infoCard: {
+  backgroundColor: Colors.white,
+  borderRadius: 16,
+  paddingHorizontal: Spacing.md,
+  borderWidth: 1,
+  borderColor: Colors.border,
+  marginBottom: Spacing.md,
+},
+
+infoRow: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  paddingVertical: Spacing.si,
+  borderBottomWidth: 1,
+  borderBottomColor: Colors.border,
+},
+
+infoRowLast: {
+  borderBottomWidth: 0,
+},
+
+infoLabel: {
+  color: Colors.muted,
+},
+
+infoValue: {
+  color: Colors.text,
+  fontWeight: "600",
+},
 });
 
 export default styles;

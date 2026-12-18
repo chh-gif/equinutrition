@@ -77,7 +77,7 @@ const handleLogin = async () => {
           placeholder="Wachtwoord"
           style={styles.input}
         />
-{errorMessage !== ""&&<Text>{errorMessage}</Text>}
+{errorMessage !== ""&&<Text style={styles.errorText}>{errorMessage}</Text>}
         <TouchableOpacity
           style={styles.loginButton}
           onPress={handleLogin}

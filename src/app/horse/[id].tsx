@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -24,7 +24,7 @@ import { saveHorsePhoto } from "../../services/horseService";
 const horseFields: FormField[]= [
   {key:"name",label: "Naam"},
   {key:"breed",label:"Ras"},
-  {key:"weight",label:"Gewicht(kg)"},
+  {key:"weight",label:"Gewicht (kg)"},
   {key:"height",label:"Hoogte (cm)"},
   {key:"age",label:"Leeftijd (jaar)"},
 ];
@@ -122,7 +122,7 @@ const handleSave = async (values: Record<string, string>) => {
       <View style={styles.container}>
         <Text>Paard niet gevonden.</Text>
         <TouchableOpacity onPress={() => router.back()}>
-          <Text>Terug naar dashboard</Text>
+          <Text style={styles.backText}>← Terug</Text>
         </TouchableOpacity>
       </View>
     );
@@ -142,8 +142,8 @@ if(showForm){
 
   return (
     <ScrollView style={styles.container}>
-      <TouchableOpacity onPress={() => router.back()}>
-        <Text>← Terug</Text>
+      <TouchableOpacity  onPress={() => router.back()}>
+        <Text style={styles.backText}>← Terug</Text>
       </TouchableOpacity>
 
       <Text style={styles.title}>Mijn paard</Text>
@@ -151,34 +151,49 @@ if(showForm){
       {horse.image_url && (
         <Image
           source={{ uri: horse.image_url }}
-          style={{
-            width: "100%",
-            height: 220,
-            borderRadius: 16,
-            marginBottom: 20,
-          }}
+          style={styles.photo}
           resizeMode="cover"
         />
       )}
-
+<View style={styles.photoRow}>
       <PhotoButton source = "camera"  onPick={handlePhoto} />
       <PhotoButton source = "library"  onPick={handlePhoto} />
+</View>
 
-      <Text style={styles.title}>{horse.name}</Text>
-<TouchableOpacity onPress={() => setShowForm(true)}>
-  <Text>✏️ Bewerken </Text>
+
+      <Text style={styles.horseName}>{horse.name}</Text>
+<View style={styles.infoCard}>
+  <View style={styles.infoRow}>
+    <Text style={styles.infoLabel}>Ras</Text>
+    <Text style={styles.infoValue}>{horse.breed?? "-"}</Text>
+  </View>
+  <View style={styles.infoRow}>
+    <Text style={styles.infoLabel}>Gewicht</Text>
+    <Text style={styles.infoValue}>{horse.weight!= null? `${horse.weight} kg`: "-"}
+    </Text>
+  </View>
+
+  <View style={styles.infoRow}>
+    <Text style={styles.infoLabel}>Hoogte</Text>
+    <Text style={styles.infoValue}>
+      {horse.height != null ? `${horse.height} cm`: "-"}
+    </Text>
+  </View>
+
+  <View style={[styles.infoRow, styles.infoRowLast]}>
+    <Text style={styles.infoLabel}>Leeftijd</Text>
+    <Text style={styles.infoValue}>
+      {horse.age != null ? `${horse.age} jaar` : "-"}
+    </Text>
+  </View>
+</View>
+
+
+<TouchableOpacity style={styles.editButton} onPress={() => setShowForm(true)}>
+  <Text style={styles.editButtonText}>✏️ Bewerken </Text>
 </TouchableOpacity>
 
-      <Text style={styles.label}>Ras: {horse.breed ?? "-"}</Text>
-      <Text style={styles.label}>
-        Gewicht: {horse.weight != null ? `${horse.weight} kg` : "-"}
-      </Text>
-      <Text style={styles.label}>
-        Hoogte: {horse.height != null ? `${horse.height} cm` : "-"}
-      </Text>
-      <Text style={styles.label}>
-        Leeftijd: {horse.age != null ? `${horse.age} jaar` : "-"}
-      </Text>
+     
     </ScrollView>
   );
 }

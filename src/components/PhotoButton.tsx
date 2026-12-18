@@ -1,6 +1,10 @@
 import React from "react";
 import{Alert, Text, TouchableOpacity} from "react-native";
 import * as ImagePicker from "expo-image-picker";
+import styles from "../styles/photoButtonStyles";
+
+
+
 interface PhotoButtonProps{
     onPick:(uri: string) =>void;
     source: "library" |"camera";
@@ -57,8 +61,8 @@ onPick(libraryResult.assets[0].uri)
     }
     }
     return(
-        <TouchableOpacity onPress={handlePress}>
-            <Text>{source ==="camera"? "📸 Foto maken": "📷 Foto kiezen"}</Text>
+        <TouchableOpacity style= {styles.button} onPress={handlePress}>
+            <Text style={styles.buttonText}>{source ==="camera"? "📸 Foto maken": "📷 Foto kiezen"}</Text>
         </TouchableOpacity>
     );
 }
