@@ -1,10 +1,12 @@
 import React from "react";
-import { View, Text, Alert, TouchableOpacity } from "react-native";
+import { View, Text, Alert, TouchableOpacity, FlatList } from "react-native";
 import * as Notifications from "expo-notifications";
 
 import styles from "../styles/reminderStyles";
-import {isIrregular, getReminderTime} from "../utils/reminder";
 import { useFeeding } from "../context/FeedingContext";
+import { useHorses } from "../context/HorseContext";
+import { getReminderTime, isIrregular, scheduleReminders } from "../utils/reminder";
+
 
 
 
@@ -17,7 +19,23 @@ Notifications.setNotificationHandler({
   }),
 });
 
-const handleTest = async () =>{
+
+interface ReminderRow {
+  id:string;
+  title: string;
+  horseName: string;
+  days: number[];
+  time:string;
+}
+
+
+function HerinneringenScreen() {
+  const {items}= useFeeding();
+  const {horses}=useHorses();
+
+  
+
+      const handleTest = async () =>{
   const permission = await Notifications.requestPermissionsAsync();
 
   if(!permission.granted){
@@ -25,32 +43,32 @@ const handleTest = async () =>{
         return;
   }
 
-  await Notifications.scheduleNotificationAsync({
-    content: {
-      title: "Voederplan",
-      body:"Test: Hier komt de herinnering.",
-    },
-    trigger:{
-      type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
-      weekday: 6,
-      hour: 11,
-      minute: 12,
-    },
-  });
+  await scheduleReminders(items,horses);
+  const planned = await Notifications.getAllScheduledNotificationsAsync();
+console.log("Geplant:", planned.length);
+console.log(planned.map((p) => p.trigger));
 }
 
 
 
-function HerinneringenScreen() {
-  const {items}= useFeeding();
+const rows: ReminderRow[]=[];
 
-   items.forEach((item)=>
-      item.perHorse.forEach((entry)=>{
-        if (isIrregular(entry)){
-          console.log(item.name,entry.horseId, entry.days, getReminderTime(entry));
-        }
-      }
-      ));
+for (const item of items){
+  for (const entry of item.perHorse) {
+    if( isIrregular(entry)) {
+      const horse = horses.find((h)=>h.id=== entry.horseId)
+      const name= horse ? horse.name : "Onbekend";
+      const time = getReminderTime(entry);
+      rows.push({
+        id: `${item.id}-${entry.horseId}`,
+      title:item.name,
+    horseName: name,
+  days: entry.days,
+time: `${String(time.hour).padStart(2,"0")}: ${String(time.minute).padStart(2,"0")}`
+});
+    }
+  }
+}
   return (
     <View style={styles.container}>
       <Text style={styles.title}>
@@ -61,6 +79,18 @@ function HerinneringenScreen() {
         <Text>🔔 Test-Herinneringen</Text>
       </TouchableOpacity>
 
+<FlatList
+data={rows}
+keyExtractor={(row) => row.id}
+renderItem={({item})=>(
+  <View style={styles.card}>
+    <Text style={styles.time}>{item.time}</Text>
+    <Text style={styles.description}>
+      {item.title} {item.horseName} {item.days.join(", ")} 
+    </Text>
+      </View>
+
+)}/>
      
     </View>
   );
