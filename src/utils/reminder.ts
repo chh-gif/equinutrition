@@ -20,7 +20,14 @@ return {hour: Number(parts[0]), minute: Number(parts[1])};
 }
 
 export const scheduleReminders = async (items:FeedingItem[], horses: Horse[]): Promise<void>=>{
-//alte Erinnerungen löschen
+
+    //Abfrage der Berechtigung auf dem Gerät
+const permission =await Notifications.getPermissionsAsync();
+if(!permission.granted) {
+    return;
+}
+
+    //alte Erinnerungen löschen
     await Notifications.cancelAllScheduledNotificationsAsync();
 
 //

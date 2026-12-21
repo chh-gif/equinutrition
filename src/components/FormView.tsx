@@ -1,5 +1,5 @@
 import { ScrollView, View, Text, TouchableOpacity, TextInput} from "react-native";
-import {useState} from "react";
+import {useState, ReactNode} from "react";
 import { FormField } from "../types/formField";
 import styles from "../styles/formStyles";
 
@@ -10,8 +10,9 @@ interface FormViewProps {
     onCancel:()=>void;
     fields:FormField[];
     initialValues?: Record<string,string>;
+    children?: ReactNode;
 }
-const FormView = ({title,onSave,onCancel, fields, initialValues}: FormViewProps) =>{
+const FormView = ({title,onSave,onCancel, fields, initialValues,children}: FormViewProps) =>{
 const [values, setValues]= useState<Record<string,string>>(initialValues||{});
     return(
         <ScrollView
@@ -30,6 +31,10 @@ const [values, setValues]= useState<Record<string,string>>(initialValues||{});
           placeholder={field.label}/>
           </View>
 ))}
+
+{children}
+
+
  <View style={styles.buttonRow}>
             <TouchableOpacity 
             style={[styles.button, styles.cancelButton]}

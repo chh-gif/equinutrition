@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { FlatList, Text, TouchableOpacity, View } from "react-native";
+import { FlatList, Text, TouchableOpacity, View, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams } from "expo-router";
 
 
 import FeedingRow from "../components/FeedingRow";
 import FormView from "../components/FormView";
+import DaySelector from "../components/DaySelector";
 import styles from "../styles/feedingPlanStyles";
 
 import { useFeeding } from "../context/FeedingContext";
@@ -34,6 +35,8 @@ const {tab} = useLocalSearchParams<{tab?: string}>();
   const [showForm, setShowForm]= useState(false);
   const [editingItem, setEditingItem]= useState<FeedingItem | null>(null);
 const [editingEntry,setEditingEntry]= useState<HorseFeeding |null>(null);
+const [editingDays,setEditingDays] = useState<number[]>([]);
+
 
   const today = new Date().getDay();
 
@@ -47,6 +50,10 @@ const {horses}= useHorses();
 
 const handleSave = (values: Record<string,string>)=>{
   if(editingEntry && editingItem) {
+    if(editingDays.length === 0){
+      Alert.alert("Kies minstens een dag");
+      return;
+    }
  const updatedEntry : HorseFeeding = {
    horseId : editingEntry.horseId,
  times : values.times ? values.times.split(",").map(item=>item.trim()): null,
@@ -54,7 +61,7 @@ amount: values.amount?  Number(values.amount): null,
 amountUnit: values.amountUnit ? values.amountUnit : null,
 comment: values.comment ? values.comment : null,
 alwaysAvailable: editingEntry.alwaysAvailable,
-days: editingEntry.days,
+days: editingDays,
  };
  const newPerHorse =editingItem.perHorse.map((entry)=>
 entry.horseId === updatedEntry.horseId ? updatedEntry : entry
@@ -168,7 +175,13 @@ const toEntryFormValues = (entry: HorseFeeding): Record<string,string>=>{
    fields={editingEntry ? entryFields : feedingFields}
    initialValues={editingEntry ? toEntryFormValues(editingEntry) : undefined}
   onSave={handleSave}
- onCancel={()=>{setShowForm(false); setEditingItem(null); setEditingEntry(null);}}/>
+ onCancel={()=>{setShowForm(false); setEditingItem(null); setEditingEntry(null);}}>
+
+{editingEntry ? (
+  <DaySelector selected={editingDays} onChange={setEditingDays} />
+
+): null}
+</FormView>
 ) :
      (<>
      <FlatList
@@ -178,7 +191,7 @@ const toEntryFormValues = (entry: HorseFeeding): Record<string,string>=>{
         renderItem={({ item }) =>  
         <FeedingRow
          item={item}
-         onEditEntry= {activeTab=== "schema" ? (selectedItem,selectedEntry)=>{setEditingItem(selectedItem);setEditingEntry(selectedEntry);setShowForm(true);} : undefined}
+         onEditEntry= {activeTab=== "schema" ? (selectedItem,selectedEntry)=>{setEditingItem(selectedItem);setEditingEntry(selectedEntry);setEditingDays(selectedEntry.days);setShowForm(true);} : undefined}
          onDeleteEntry={activeTab === "schema" ? handleDeleteEntry : undefined}
          />}
       />

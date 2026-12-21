@@ -64,7 +64,7 @@ for (const item of items){
       title:item.name,
     horseName: name,
   days: entry.days,
-time: `${String(time.hour).padStart(2,"0")}: ${String(time.minute).padStart(2,"0")}`
+time: `${String(time.hour).padStart(2,"0")}:${String(time.minute).padStart(2,"0")}`
 });
     }
   }
