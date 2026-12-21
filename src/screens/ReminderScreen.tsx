@@ -35,7 +35,7 @@ function HerinneringenScreen() {
 
   
 
-      const handleTest = async () =>{
+      const handleEnable = async () =>{
   const permission = await Notifications.requestPermissionsAsync();
 
   if(!permission.granted){
@@ -44,12 +44,8 @@ function HerinneringenScreen() {
   }
 
   await scheduleReminders(items,horses);
-  const planned = await Notifications.getAllScheduledNotificationsAsync();
-console.log("Geplant:", planned.length);
-console.log(planned.map((p) => p.trigger));
-}
-
-
+  Alert.alert("Herinneringen aan","Je krijgt een melding op de dagen uit je voerschema.");
+      }
 
 const rows: ReminderRow[]=[];
 
@@ -75,8 +71,8 @@ time: `${String(time.hour).padStart(2,"0")}:${String(time.minute).padStart(2,"0"
         Herinneringen
       </Text>
 
-      <TouchableOpacity onPress={handleTest}>
-        <Text>🔔 Test-Herinneringen</Text>
+      <TouchableOpacity onPress={handleEnable}>
+        <Text>🔔 Herinneringen aanzetten</Text>
       </TouchableOpacity>
 
 <FlatList

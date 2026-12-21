@@ -22,6 +22,18 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     marginBottom: 12,
   },
+  enableButton: {
+  backgroundColor: Colors.primary,
+  paddingVertical: Spacing.si,
+  borderRadius: 12,
+  alignItems: "center",
+  marginBottom: Spacing.md,
+},
+
+enableButtonText: {
+  color: Colors.white,
+  fontWeight: "600",
+},
 
   time: {
     fontSize: 18,
