@@ -6,7 +6,7 @@ interface DaySelectorProps {
     onChange:(days:number[]) =>void;
 }
 
-const dayNames = ["Zo","Ma", "Di","Wo","Do","Vr", "Za"];
+export const dayNames = ["Zo","Ma", "Di","Wo","Do","Vr", "Za"];
 
 const DaySelector = ({ selected, onChange }: DaySelectorProps) => {
     const toggleDay = (day:number) => {

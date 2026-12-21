@@ -2,8 +2,8 @@ import { FeedingItem } from "../types/feedingItem";
 import React, {createContext,useState,useContext,useEffect} from "react";
 import{feedingItems}from "../data/feedingItems";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
-
+import { scheduleReminders } from "../utils/reminder";
+import { useHorses } from "./HorseContext";
 
 interface FeedingContextType {
 items: FeedingItem[];
@@ -22,7 +22,9 @@ export function FeedingProvider ({children}:{children:React.ReactNode}){
     const [items, setItems]=useState(feedingItems);
     /*Für das Laden in AsyncStorage*/
     const [loaded, setLoaded]= useState(false);
+    const{horses} =useHorses();
 
+    
       useEffect(()=>{
         const loadItems= async() =>{
             /*lädt den Itemtext aus dem Speicher*/
@@ -43,6 +45,12 @@ setLoaded(true);
 AsyncStorage.setItem("feedingItemsV2", JSON.stringify(items));
         
     },[items, loaded]);
+
+    useEffect(()=>{
+        if (!loaded)return;
+        scheduleReminders(items, horses);
+    },[items,horses,loaded]);
+    
 
     const addItem = (item:FeedingItem)=>{
         

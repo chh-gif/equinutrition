@@ -7,7 +7,7 @@ import { useFeeding } from "../context/FeedingContext";
 import { useHorses } from "../context/HorseContext";
 import { getReminderTime, isIrregular, scheduleReminders } from "../utils/reminder";
 
-
+import {dayNames} from "../components/DaySelector";
 
 
 Notifications.setNotificationHandler({
@@ -86,7 +86,7 @@ renderItem={({item})=>(
   <View style={styles.card}>
     <Text style={styles.time}>{item.time}</Text>
     <Text style={styles.description}>
-      {item.title} {item.horseName} {item.days.join(", ")} 
+      {item.title} {item.horseName} {item.days.map((d)=>dayNames[d]).join(", ")} 
     </Text>
       </View>
 
