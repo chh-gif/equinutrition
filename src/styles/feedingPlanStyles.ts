@@ -50,17 +50,8 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.md,
   },
 
-  // Eine Zeile als Karte
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    backgroundColor: Colors.white,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    padding: Spacing.md,
-    marginBottom: Spacing.sm,
-  },
+ 
+
 
   iconCircle: {
     width: 44,

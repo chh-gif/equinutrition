@@ -71,8 +71,8 @@ time: `${String(time.hour).padStart(2,"0")}:${String(time.minute).padStart(2,"0"
         Herinneringen
       </Text>
 
-      <TouchableOpacity onPress={handleEnable}>
-        <Text>🔔 Herinneringen aanzetten</Text>
+      <TouchableOpacity style={styles.enableButton} onPress={handleEnable}>
+        <Text style={styles.enableButtonText}>🔔 Herinneringen aanzetten</Text>
       </TouchableOpacity>
 
 <FlatList

@@ -16,12 +16,6 @@ const styles = StyleSheet.create({
     color: Colors.text,
   },
 
-  label: {
-    marginBottom: 5,
-    color: Colors.text,
-    fontWeight: "600",
-  },
-
   photo: {
   width: "100%",
   height: 220,
